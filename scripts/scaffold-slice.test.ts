@@ -9,6 +9,7 @@ describe('scaffold-slice generator', () => {
 		assert.ok(paths.includes('services/api/src/modules/orders/routes.rs'));
 		assert.ok(paths.some((p) => /^services\/migrations\/\d{4}_orders_slice\.sql$/.test(p)));
 		assert.ok(paths.includes('apps/web/src/lib/features/orders/OrdersWorkspace.svelte'));
+		assert.ok(paths.includes('apps/web/src/routes/orders/+page.svelte'));
 		assert.ok(paths.includes('docs/slices/orders-checklist.md'));
 		assert.ok(paths.includes('tasks/orders/ORDERS-001.md'));
 

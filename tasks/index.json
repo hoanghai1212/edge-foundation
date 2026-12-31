@@ -5,9 +5,9 @@
       "slug": "web",
       "label": "Web Frontend",
       "layer": "frontend",
-      "total": 1,
+      "total": 2,
       "open": 0,
-      "done": 1,
+      "done": 2,
       "inProgress": 0,
       "percentDone": 100,
       "counts": {
@@ -15,7 +15,7 @@
         "todo": 0,
         "in_progress": 0,
         "in_review": 0,
-        "done": 1,
+        "done": 2,
         "canceled": 0
       }
     },
@@ -174,6 +174,35 @@
       ],
       "body": "## Goal\nShip a SvelteKit 3 + Svelte 5 + Tailwind v4 frontend that builds cleanly for both Cloudflare Workers and Node.js Docker via `DEPLOY_TARGET`.",
       "path": "tasks/web/WEB-001.md"
+    },
+    {
+      "id": "WEB-002",
+      "title": "Standard admin AppShell with collapsible sidebar, mobile drawer & multi-route workspaces",
+      "module": "web",
+      "status": "done",
+      "priority": "high",
+      "type": "feature",
+      "pr": "",
+      "updatedAt": "2026-12-31",
+      "files": [
+        "apps/web/src/lib/shell/nav.ts",
+        "apps/web/src/lib/ui/AppShell.svelte",
+        "apps/web/src/routes/+layout.svelte",
+        "apps/web/src/lib/features/dashboard/DashboardWorkspace.svelte",
+        "apps/web/src/lib/features/items/ItemsWorkspace.svelte",
+        "apps/web/src/lib/features/ai/AiWorkspace.svelte",
+        "apps/web/src/lib/features/settings/SettingsWorkspace.svelte"
+      ],
+      "symbols": [
+        "AppShell",
+        "ADMIN_NAV_GROUPS",
+        "DashboardWorkspace",
+        "ItemsWorkspace",
+        "AiWorkspace",
+        "SettingsWorkspace"
+      ],
+      "body": "## Goal\nUpgrade the admin console from a single flat page to a standard SaaS/ERP layout featuring a collapsible desktop sidebar, responsive mobile slide-over drawer, sticky topbar, grouped navigation registry, and dedicated routes (`/`, `/items`, `/ai`, `/settings`).",
+      "path": "tasks/web/WEB-002.md"
     }
   ],
   "tasksByFile": {
@@ -189,11 +218,30 @@
     "apps/web/cloudflare.config.ts": [
       "WEB-001"
     ],
+    "apps/web/src/lib/features/ai/AiWorkspace.svelte": [
+      "WEB-002"
+    ],
     "apps/web/src/lib/features/dashboard/DashboardWorkspace.svelte": [
-      "WEB-001"
+      "WEB-001",
+      "WEB-002"
+    ],
+    "apps/web/src/lib/features/items/ItemsWorkspace.svelte": [
+      "WEB-002"
+    ],
+    "apps/web/src/lib/features/settings/SettingsWorkspace.svelte": [
+      "WEB-002"
+    ],
+    "apps/web/src/lib/shell/nav.ts": [
+      "WEB-002"
+    ],
+    "apps/web/src/lib/ui/AppShell.svelte": [
+      "WEB-002"
     ],
     "apps/web/src/lib/ui/index.ts": [
       "WEB-001"
+    ],
+    "apps/web/src/routes/+layout.svelte": [
+      "WEB-002"
     ],
     "apps/web/vite.config.ts": [
       "WEB-001"
@@ -218,6 +266,15 @@
     ]
   },
   "tasksBySymbol": {
+    "ADMIN_NAV_GROUPS": [
+      "WEB-002"
+    ],
+    "AiWorkspace": [
+      "WEB-002"
+    ],
+    "AppShell": [
+      "WEB-002"
+    ],
     "CircuitBreaker": [
       "GW-001"
     ],
@@ -225,10 +282,17 @@
       "GW-001"
     ],
     "DashboardWorkspace": [
-      "WEB-001"
+      "WEB-001",
+      "WEB-002"
     ],
     "ItemService": [
       "ITEMS-001"
+    ],
+    "ItemsWorkspace": [
+      "WEB-002"
+    ],
+    "SettingsWorkspace": [
+      "WEB-002"
     ],
     "signGatewayHeaders": [
       "GW-001"

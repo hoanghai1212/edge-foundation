@@ -1,7 +1,10 @@
-import { render, screen } from "@testing-library/svelte";
+import { fireEvent, render, screen } from "@testing-library/svelte";
+import { createRawSnippet } from "svelte";
 import { describe, expect, it } from "vitest";
-import StatCard from "../src/lib/ui/StatCard.svelte";
+import { ADMIN_NAV_GROUPS } from "../src/lib/shell/nav.js";
+import AppShell from "../src/lib/ui/AppShell.svelte";
 import EmptyState from "../src/lib/ui/EmptyState.svelte";
+import StatCard from "../src/lib/ui/StatCard.svelte";
 import { clearToasts, getToasts, notifySuccess } from "../src/lib/ui/toast.svelte.js";
 
 describe("canonical UI primitives", () => {
@@ -25,5 +28,29 @@ describe("canonical UI primitives", () => {
     expect(getToasts()[0]?.text).toBe("Saved");
     clearToasts();
     expect(getToasts()).toHaveLength(0);
+  });
+
+  it("renders AppShell sidebar groups, active route, and collapse toggle", async () => {
+    const children = createRawSnippet(() => ({
+      render: () => "<p>Workspace Body</p>"
+    }));
+    render(AppShell, {
+      navGroups: ADMIN_NAV_GROUPS,
+      currentPath: "/items",
+      provider: "node",
+      children
+    });
+
+    expect(screen.getByText("Workspace")).toBeTruthy();
+    expect(screen.getByText("Domain Modules")).toBeTruthy();
+    expect(screen.getByText("Platform")).toBeTruthy();
+    expect(screen.getByText("Workspace Body")).toBeTruthy();
+
+    const activeLink = screen.getByRole("link", { name: "Items" });
+    expect(activeLink.getAttribute("aria-current")).toBe("page");
+
+    const collapseBtn = screen.getByRole("button", { name: "Collapse sidebar" });
+    await fireEvent.click(collapseBtn);
+    expect(screen.getByRole("button", { name: "Expand sidebar" })).toBeTruthy();
   });
 });

@@ -18,9 +18,9 @@ export const MODULE_SUMMARIES = [
     "slug": "web",
     "label": "Web Frontend",
     "layer": "frontend",
-    "total": 1,
+    "total": 2,
     "open": 0,
-    "done": 1,
+    "done": 2,
     "inProgress": 0,
     "percentDone": 100,
     "counts": {
@@ -28,7 +28,7 @@ export const MODULE_SUMMARIES = [
       "todo": 0,
       "in_progress": 0,
       "in_review": 0,
-      "done": 1,
+      "done": 2,
       "canceled": 0
     }
   },
@@ -108,7 +108,8 @@ export const MODULE_SUMMARIES = [
 
 export const MODULE_TASKS: Readonly<Record<string, readonly string[]>> = {
   "web": [
-    "WEB-001"
+    "WEB-001",
+    "WEB-002"
   ],
   "edge-gateway": [
     "GW-001"
@@ -192,6 +193,32 @@ export const TASK_BY_ID: Readonly<Record<string, IndexedTask>> = {
     "symbols": [
       "DashboardWorkspace"
     ]
+  },
+  "WEB-002": {
+    "id": "WEB-002",
+    "title": "Standard admin AppShell with collapsible sidebar, mobile drawer & multi-route workspaces",
+    "module": "web",
+    "status": "done",
+    "priority": "high",
+    "type": "feature",
+    "path": "tasks/web/WEB-002.md",
+    "files": [
+      "apps/web/src/lib/shell/nav.ts",
+      "apps/web/src/lib/ui/AppShell.svelte",
+      "apps/web/src/routes/+layout.svelte",
+      "apps/web/src/lib/features/dashboard/DashboardWorkspace.svelte",
+      "apps/web/src/lib/features/items/ItemsWorkspace.svelte",
+      "apps/web/src/lib/features/ai/AiWorkspace.svelte",
+      "apps/web/src/lib/features/settings/SettingsWorkspace.svelte"
+    ],
+    "symbols": [
+      "AppShell",
+      "ADMIN_NAV_GROUPS",
+      "DashboardWorkspace",
+      "ItemsWorkspace",
+      "AiWorkspace",
+      "SettingsWorkspace"
+    ]
   }
 };
 
@@ -208,11 +235,30 @@ export const TASKS_BY_FILE: Readonly<Record<string, readonly string[]>> = {
   "apps/web/cloudflare.config.ts": [
     "WEB-001"
   ],
+  "apps/web/src/lib/features/ai/AiWorkspace.svelte": [
+    "WEB-002"
+  ],
   "apps/web/src/lib/features/dashboard/DashboardWorkspace.svelte": [
-    "WEB-001"
+    "WEB-001",
+    "WEB-002"
+  ],
+  "apps/web/src/lib/features/items/ItemsWorkspace.svelte": [
+    "WEB-002"
+  ],
+  "apps/web/src/lib/features/settings/SettingsWorkspace.svelte": [
+    "WEB-002"
+  ],
+  "apps/web/src/lib/shell/nav.ts": [
+    "WEB-002"
+  ],
+  "apps/web/src/lib/ui/AppShell.svelte": [
+    "WEB-002"
   ],
   "apps/web/src/lib/ui/index.ts": [
     "WEB-001"
+  ],
+  "apps/web/src/routes/+layout.svelte": [
+    "WEB-002"
   ],
   "apps/web/vite.config.ts": [
     "WEB-001"
@@ -238,6 +284,15 @@ export const TASKS_BY_FILE: Readonly<Record<string, readonly string[]>> = {
 };
 
 export const TASKS_BY_SYMBOL: Readonly<Record<string, readonly string[]>> = {
+  "ADMIN_NAV_GROUPS": [
+    "WEB-002"
+  ],
+  "AiWorkspace": [
+    "WEB-002"
+  ],
+  "AppShell": [
+    "WEB-002"
+  ],
   "CircuitBreaker": [
     "GW-001"
   ],
@@ -245,10 +300,17 @@ export const TASKS_BY_SYMBOL: Readonly<Record<string, readonly string[]>> = {
     "GW-001"
   ],
   "DashboardWorkspace": [
-    "WEB-001"
+    "WEB-001",
+    "WEB-002"
   ],
   "ItemService": [
     "ITEMS-001"
+  ],
+  "ItemsWorkspace": [
+    "WEB-002"
+  ],
+  "SettingsWorkspace": [
+    "WEB-002"
   ],
   "signGatewayHeaders": [
     "GW-001"

@@ -73,11 +73,15 @@ export function generateSliceFiles({ slug, label, rootDir = ROOT_DIR }) {
 		},
 		{
 			relPath: `apps/web/src/lib/features/${slug}/${pascal}Workspace.svelte`,
-			content: `<script lang="ts">\n  import { Card, EmptyState, PageHeader } from "../../ui/index.js";\n</script>\n\n<div class="mx-auto max-w-5xl space-y-4 px-4 py-6">\n  <PageHeader title="${label}" />\n  <Card title="${label} Records">\n    <EmptyState title="No ${slug} records yet" />\n  </Card>\n</div>\n`
+			content: `<script lang="ts">\n  import { Card, EmptyState, PageHeader } from "../../ui/index.js";\n</script>\n\n<div class="space-y-4">\n  <PageHeader title="${label}" />\n  <Card title="${label} Records">\n    <EmptyState title="No ${slug} records yet" />\n  </Card>\n</div>\n`
+		},
+		{
+			relPath: `apps/web/src/routes/${slug}/+page.svelte`,
+			content: `<script lang="ts">\n  import ${pascal}Workspace from "#lib/features/${slug}/${pascal}Workspace.svelte";\n</script>\n\n<${pascal}Workspace />\n`
 		},
 		{
 			relPath: `docs/slices/${slug}-checklist.md`,
-			content: `# ${label} Vertical Slice Checklist\n\n- [ ] Export \`pub mod ${slug};\` in \`services/api/src/modules/mod.rs\`\n- [ ] Merge \`modules::${slug}::routes::router()\` in \`services/api/src/lib.rs\`\n- [ ] Add AI use cases via \`AiUseCaseRegistry\` (never call LLM SDKs directly)\n- [ ] Run \`pnpm board:sync\` to update the built-in module taskboard & CodeGraph index\n- [ ] Run \`pnpm test\` to confirm zero lock-in and zero cross-module imports\n`
+			content: `# ${label} Vertical Slice Checklist\n\n- [ ] Export \`pub mod ${slug};\` in \`services/api/src/modules/mod.rs\`\n- [ ] Merge \`modules::${slug}::routes::router()\` in \`services/api/src/lib.rs\`\n- [ ] Register \`{ href: "/${slug}", label: "${label}", icon: "layers" }\` in \`apps/web/src/lib/shell/nav.ts\`\n- [ ] Add AI use cases via \`AiUseCaseRegistry\` (never call LLM SDKs directly)\n- [ ] Run \`pnpm board:sync\` to update the built-in module taskboard & CodeGraph index\n- [ ] Run \`pnpm test\` to confirm zero lock-in and zero cross-module imports\n`
 		},
 		{
 			relPath: `tasks/${slug}/${slug.replaceAll(/[^a-z0-9]/gi, '').toUpperCase().slice(0, 8)}-001.md`,
