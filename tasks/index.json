@@ -77,17 +77,17 @@
       "slug": "infra",
       "label": "Infrastructure",
       "layer": "infra",
-      "total": 1,
+      "total": 2,
       "open": 1,
-      "done": 0,
+      "done": 1,
       "inProgress": 0,
-      "percentDone": 0,
+      "percentDone": 50,
       "counts": {
         "backlog": 0,
         "todo": 1,
         "in_progress": 0,
         "in_review": 0,
-        "done": 0,
+        "done": 1,
         "canceled": 0
       }
     }
@@ -132,6 +132,29 @@
       "symbols": [],
       "body": "## Goal\nConfigure real production bindings (Hyperdrive, KV, R2, Queues, Workers AI) via `infra/cloudflare/setup-cf.sh`, or verify the self-hosted Escape-Hatch stack with `infra/docker/docker-compose.exit.yml`.\n\n## Acceptance Criteria\n- [ ] Secrets uploaded via `wrangler secret put` (never committed in `vars`).\n- [ ] Verified `/health` endpoint returns `200 OK`.",
       "path": "tasks/infra/INFRA-001.md"
+    },
+    {
+      "id": "INFRA-002",
+      "title": "Interactive Architecture Health dashboard (pnpm arch:map / arch:open)",
+      "module": "infra",
+      "status": "done",
+      "priority": "medium",
+      "type": "feature",
+      "pr": "",
+      "updatedAt": "2026-12-31",
+      "files": [
+        "scripts/arch/arch-model.mjs",
+        "scripts/arch/arch-html.mjs",
+        "scripts/arch/arch-map.mjs",
+        "scripts/arch/arch-map.test.ts"
+      ],
+      "symbols": [
+        "buildArchitectureModel",
+        "detectCycles",
+        "renderArchitectureHtml"
+      ],
+      "body": "## Goal\nProvide a zero-dependency interactive Architecture Health dashboard (`pnpm arch:map` / `pnpm arch:open`) exporting `.codegraph/arch-map.html` with live TS/Svelte/Rust dependency edges, cycle/SCC detection, 7 guardrail scores, and module task overlays.",
+      "path": "tasks/infra/INFRA-002.md"
     },
     {
       "id": "ITEMS-001",
@@ -259,6 +282,18 @@
     "packages/security/src/index.ts": [
       "GW-001"
     ],
+    "scripts/arch/arch-html.mjs": [
+      "INFRA-002"
+    ],
+    "scripts/arch/arch-map.mjs": [
+      "INFRA-002"
+    ],
+    "scripts/arch/arch-map.test.ts": [
+      "INFRA-002"
+    ],
+    "scripts/arch/arch-model.mjs": [
+      "INFRA-002"
+    ],
     "services/api/src/modules/items/routes.rs": [
       "ITEMS-001"
     ],
@@ -279,6 +314,9 @@
     "AppShell": [
       "WEB-002"
     ],
+    "buildArchitectureModel": [
+      "INFRA-002"
+    ],
     "CircuitBreaker": [
       "GW-001"
     ],
@@ -289,11 +327,17 @@
       "WEB-001",
       "WEB-002"
     ],
+    "detectCycles": [
+      "INFRA-002"
+    ],
     "ItemService": [
       "ITEMS-001"
     ],
     "ItemsWorkspace": [
       "WEB-002"
+    ],
+    "renderArchitectureHtml": [
+      "INFRA-002"
     ],
     "SettingsWorkspace": [
       "WEB-002"

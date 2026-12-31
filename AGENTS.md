@@ -15,6 +15,7 @@ Read the relevant guide before making changes:
 | Skill: Scaffold & wire a new vertical slice | [.agents/skills/build-vertical-slice/SKILL.md](.agents/skills/build-vertical-slice/SKILL.md) |
 | Skill: Add a new CF + Exit dual adapter | [.agents/skills/add-portable-adapter/SKILL.md](.agents/skills/add-portable-adapter/SKILL.md) |
 | Built-in Module Taskboard & CodeGraph index (`pnpm board`) | [.agents/rules/builtin-board.md](.agents/rules/builtin-board.md) |
+| Architecture Health dashboard (`pnpm arch:open` / `pnpm arch:map`) | [scripts/arch/arch-map.mjs](scripts/arch/arch-map.mjs) |
 
 ## Mandatory Architectural Invariants (Enforced by `pnpm test:arch`)
 1. **Zero Vendor Lock-In outside Adapters:**

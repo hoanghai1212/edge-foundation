@@ -206,6 +206,7 @@ Integration rule: map generated color/type/spacing tokens into `apps/web/src/app
 - [ ] Ran and passed:
   ```bash
   pnpm test
+  pnpm arch:map
   pnpm run build:web:cf
   pnpm run build:web:node
   ```

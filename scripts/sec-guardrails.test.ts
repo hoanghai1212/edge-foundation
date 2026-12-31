@@ -13,7 +13,8 @@ const IGNORE_DIRS = new Set([
 	'build',
 	'.svelte-kit',
 	'.wrangler',
-	'.cloudflare'
+	'.cloudflare',
+	'.codegraph'
 ]);
 
 function walkFiles(dir: string): string[] {

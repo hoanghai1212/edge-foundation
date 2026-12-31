@@ -195,6 +195,8 @@ pnpm docker:exit:up
 Track tasks **inside Git**, grouped by module with a live visual UI — no external database needed, and **CodeGraph** natively indexes every link between `Task ID ↔ Module ↔ File ↔ Symbol` via `tasks/codegraph-index.ts`.
 
 ```bash
+pnpm arch:open                                                # Architecture Health dashboard (SVG graph + 7 checks -> .codegraph/arch-map.html)
+pnpm arch:map                                                 # Generate dashboard & print health summary in terminal
 pnpm board                                                    # Interactive visual UI at http://127.0.0.1:4310
 pnpm task:list --module items --json                          # Fast agent/CLI lookup
 pnpm task:new --module items --title "Add search" --files "services/api/src/modules/items/routes.rs"

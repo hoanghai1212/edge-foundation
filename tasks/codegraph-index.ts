@@ -90,17 +90,17 @@ export const MODULE_SUMMARIES = [
     "slug": "infra",
     "label": "Infrastructure",
     "layer": "infra",
-    "total": 1,
+    "total": 2,
     "open": 1,
-    "done": 0,
+    "done": 1,
     "inProgress": 0,
-    "percentDone": 0,
+    "percentDone": 50,
     "counts": {
       "backlog": 0,
       "todo": 1,
       "in_progress": 0,
       "in_review": 0,
-      "done": 0,
+      "done": 1,
       "canceled": 0
     }
   }
@@ -119,7 +119,8 @@ export const MODULE_TASKS: Readonly<Record<string, readonly string[]>> = {
     "ITEMS-001"
   ],
   "infra": [
-    "INFRA-001"
+    "INFRA-001",
+    "INFRA-002"
   ]
 };
 
@@ -157,6 +158,26 @@ export const TASK_BY_ID: Readonly<Record<string, IndexedTask>> = {
       "docs/EXIT_CLOUDFLARE_RUNBOOK.md"
     ],
     "symbols": []
+  },
+  "INFRA-002": {
+    "id": "INFRA-002",
+    "title": "Interactive Architecture Health dashboard (pnpm arch:map / arch:open)",
+    "module": "infra",
+    "status": "done",
+    "priority": "medium",
+    "type": "feature",
+    "path": "tasks/infra/INFRA-002.md",
+    "files": [
+      "scripts/arch/arch-model.mjs",
+      "scripts/arch/arch-html.mjs",
+      "scripts/arch/arch-map.mjs",
+      "scripts/arch/arch-map.test.ts"
+    ],
+    "symbols": [
+      "buildArchitectureModel",
+      "detectCycles",
+      "renderArchitectureHtml"
+    ]
   },
   "ITEMS-001": {
     "id": "ITEMS-001",
@@ -276,6 +297,18 @@ export const TASKS_BY_FILE: Readonly<Record<string, readonly string[]>> = {
   "packages/security/src/index.ts": [
     "GW-001"
   ],
+  "scripts/arch/arch-html.mjs": [
+    "INFRA-002"
+  ],
+  "scripts/arch/arch-map.mjs": [
+    "INFRA-002"
+  ],
+  "scripts/arch/arch-map.test.ts": [
+    "INFRA-002"
+  ],
+  "scripts/arch/arch-model.mjs": [
+    "INFRA-002"
+  ],
   "services/api/src/modules/items/routes.rs": [
     "ITEMS-001"
   ],
@@ -297,6 +330,9 @@ export const TASKS_BY_SYMBOL: Readonly<Record<string, readonly string[]>> = {
   "AppShell": [
     "WEB-002"
   ],
+  "buildArchitectureModel": [
+    "INFRA-002"
+  ],
   "CircuitBreaker": [
     "GW-001"
   ],
@@ -307,11 +343,17 @@ export const TASKS_BY_SYMBOL: Readonly<Record<string, readonly string[]>> = {
     "WEB-001",
     "WEB-002"
   ],
+  "detectCycles": [
+    "INFRA-002"
+  ],
   "ItemService": [
     "ITEMS-001"
   ],
   "ItemsWorkspace": [
     "WEB-002"
+  ],
+  "renderArchitectureHtml": [
+    "INFRA-002"
   ],
   "SettingsWorkspace": [
     "WEB-002"
