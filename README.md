@@ -38,6 +38,8 @@ Project setup parameters (if any value is left as a placeholder, ask me before e
 - UI_LANGUAGE: <English | Vietnamese | Japanese | Bilingual EN/VI | ...>
 - DOCS_AND_TOOLS_LANGUAGE: <English | Vietnamese | Japanese | Bilingual EN/VI | ...>
 - SETUP_MCP: <auto-check | skip>
+- SETUP_ITSAPLAN: <local | existing | skip>
+- ITSAPLAN_PROJECT_KEY: <PROJECT_KEY>   # optional if SETUP_ITSAPLAN is not "skip"
 
 1. Clone https://github.com/hoanghai1212/edge-foundation.git into ./<PROJECT_NAME>
    (skip cloning if this repository was already created via "Use this template"),
@@ -67,11 +69,16 @@ Project setup parameters (if any value is left as a placeholder, ask me before e
 4. Check MCP server availability before configuring anything (when SETUP_MCP is not "skip"):
    - Inspect already-active MCP tools/servers in your current environment for:
      Cloudflare, Svelte/SvelteKit, Rust docs.rs, and optional PostgreSQL/Supabase,
-     Chrome DevTools, and GitHub.
+     Chrome DevTools, GitHub, and It's a Plan (itsaplan).
    - Report a concise status table (Installed / Missing / Optional).
    - ONLY offer to install or configure MISSING MCP servers using official
      marketplace/plugin entries or verified official endpoints — ask before
      modifying user-level configs or starting OAuth/login flows.
+   - If SETUP_ITSAPLAN is "local" and itsaplan is not already running/connected,
+     follow .agents/rules/itsaplan-tracking.md (clone https://github.com/croffasia/itsaplan.git,
+     run `bun install && bun run setup`, choose "Try it" with Docker, connect MCP via a
+     Personal API Key on localhost or OAuth on HTTPS, and set ITSAPLAN_PROJECT_KEY).
+     If SETUP_ITSAPLAN is "skip", leave it disabled.
    - NEVER duplicate existing working MCP entries and NEVER commit API keys or
      tokens into repo files (.mcp.json, .cursor/mcp.json, etc.).
    - If an MCP server is unavailable or skipped, continue cleanly using local
@@ -193,6 +200,7 @@ This template ships with ready-to-use instructions so AI agents (Antigravity, Cl
 - [docs/AI_AGENT_PLAYBOOK.md](docs/AI_AGENT_PLAYBOOK.md) — Decision tree, 5 step-by-step playbooks, anti-patterns, toolchain quirks & kickoff prompt template
 - [CLAUDE.md](CLAUDE.md), [.github/copilot-instructions.md](.github/copilot-instructions.md), [.cursor/rules/edge-foundation.mdc](.cursor/rules/edge-foundation.mdc) — Tool-specific entrypoints
 - [.agents/skills/](.agents/skills/build-vertical-slice/SKILL.md) — Workspace skills (`build-vertical-slice`, `add-portable-adapter`)
+- [.agents/rules/itsaplan-tracking.md](.agents/rules/itsaplan-tracking.md) — Optional local `itsaplan` self-hosted setup, MCP connection & task/docs tracking lifecycle
 
 ## Deep-Dive Docs
 

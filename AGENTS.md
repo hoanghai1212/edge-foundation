@@ -14,6 +14,7 @@ Read the relevant guide before making changes:
 | Cloudflare Workers & Escape-Hatch portability rules | [.agents/rules/cloudflare-portability.md](.agents/rules/cloudflare-portability.md) |
 | Skill: Scaffold & wire a new vertical slice | [.agents/skills/build-vertical-slice/SKILL.md](.agents/skills/build-vertical-slice/SKILL.md) |
 | Skill: Add a new CF + Exit dual adapter | [.agents/skills/add-portable-adapter/SKILL.md](.agents/skills/add-portable-adapter/SKILL.md) |
+| Optional: Local `itsaplan` setup & task/docs tracking | [.agents/rules/itsaplan-tracking.md](.agents/rules/itsaplan-tracking.md) |
 
 ## Mandatory Architectural Invariants (Enforced by `pnpm test:arch`)
 1. **Zero Vendor Lock-In outside Adapters:**
@@ -48,7 +49,7 @@ Read the relevant guide before making changes:
   - `cloudflare` MCP: retrieve latest Workers, Hyperdrive, KV, R2, Queues, Containers, and Wrangler docs/config.
   - `svelte` MCP: call `list-sections` → `get-documentation` for Svelte 5 / SvelteKit 3 APIs, then `svelte-autofixer` on newly edited `.svelte` files.
   - `docsrs` MCP: verify exact Rust crate APIs and trait bounds matching `services/Cargo.lock`.
-  - Optional: `postgres` / `supabase` MCP (schema/RLS checks), `chrome-devtools` MCP (live UI/perf/a11y QA), `github` MCP (PRs/CI checks).
+  - Optional: `postgres` / `supabase` MCP (schema/RLS checks), `chrome-devtools` MCP (live UI/perf/a11y QA), `github` MCP (PRs/CI checks), `itsaplan` MCP (local self-hosted issue/docs tracking — see [.agents/rules/itsaplan-tracking.md](.agents/rules/itsaplan-tracking.md)).
 - **Fallback:** If an MCP server is unavailable or skipped, verify against local sources (`node_modules/@cloudflare/workers-types`, `node_modules/wrangler/config-schema.json`, `services/Cargo.lock`). Full protocol: [docs/AI_AGENT_PLAYBOOK.md](docs/AI_AGENT_PLAYBOOK.md).
 
 ## Verification Gate

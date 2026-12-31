@@ -117,6 +117,7 @@ Inspect the active tool list in your current session and, if needed, check the c
 | **PostgreSQL / Supabase** (`postgres` / `supabase`) | Optional | Inspect schemas, RLS policies (`FORCE ROW LEVEL SECURITY`), migrations, and query plans. | Use `psql` against local Docker Postgres (`infra/docker/docker-compose.dev.yml`). |
 | **Chrome DevTools** (`chrome-devtools`) | Optional | Visual/DOM checks, console/network inspection, a11y & LCP audits against running `apps/web`. | Verify build + Vitest component tests and request manual browser QA. |
 | **GitHub** (`github`) | Optional | Manage template repos, PRs, reviews, and CI workflow logs. | Use local `gh` CLI when authenticated. |
+| **It's a Plan** (`itsaplan`) | Optional | Track issues, PR reviews, and synced project docs via `.agents/rules/itsaplan-tracking.md`. Local setup: `git clone https://github.com/croffasia/itsaplan.git` + `bun install && bun run setup` (*Try it* with Docker, `http://localhost:3001`), using a Personal API Key over localhost HTTP or OAuth over HTTPS. | Use GitHub Issues or local markdown checklists. |
 
 Setup rules when a server is **Missing**:
 1. Present the status table and ask the user which missing servers they want enabled.
