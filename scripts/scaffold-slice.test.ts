@@ -10,6 +10,7 @@ describe('scaffold-slice generator', () => {
 		assert.ok(paths.some((p) => /^services\/migrations\/\d{4}_orders_slice\.sql$/.test(p)));
 		assert.ok(paths.includes('apps/web/src/lib/features/orders/OrdersWorkspace.svelte'));
 		assert.ok(paths.includes('docs/slices/orders-checklist.md'));
+		assert.ok(paths.includes('tasks/orders/ORDERS-001.md'));
 
 		const sql = files.find((f) => f.relPath.endsWith('.sql'))?.content ?? '';
 		assert.match(sql, /FORCE ROW LEVEL SECURITY/);

@@ -77,7 +77,11 @@ export function generateSliceFiles({ slug, label, rootDir = ROOT_DIR }) {
 		},
 		{
 			relPath: `docs/slices/${slug}-checklist.md`,
-			content: `# ${label} Vertical Slice Checklist\n\n- [ ] Export \`pub mod ${slug};\` in \`services/api/src/modules/mod.rs\`\n- [ ] Merge \`modules::${slug}::routes::router()\` in \`services/api/src/lib.rs\`\n- [ ] Add AI use cases via \`AiUseCaseRegistry\` (never call LLM SDKs directly)\n- [ ] Run \`pnpm test\` to confirm zero lock-in and zero cross-module imports\n`
+			content: `# ${label} Vertical Slice Checklist\n\n- [ ] Export \`pub mod ${slug};\` in \`services/api/src/modules/mod.rs\`\n- [ ] Merge \`modules::${slug}::routes::router()\` in \`services/api/src/lib.rs\`\n- [ ] Add AI use cases via \`AiUseCaseRegistry\` (never call LLM SDKs directly)\n- [ ] Run \`pnpm board:sync\` to update the built-in module taskboard & CodeGraph index\n- [ ] Run \`pnpm test\` to confirm zero lock-in and zero cross-module imports\n`
+		},
+		{
+			relPath: `tasks/${slug}/${slug.replaceAll(/[^a-z0-9]/gi, '').toUpperCase().slice(0, 8)}-001.md`,
+			content: `---\nid: ${slug.replaceAll(/[^a-z0-9]/gi, '').toUpperCase().slice(0, 8)}-001\ntitle: "Implement ${label} vertical slice"\nmodule: ${slug}\nstatus: todo\npriority: medium\ntype: feature\npr: ""\nupdatedAt: "${new Date().toISOString().slice(0, 10)}"\nfiles:\n  - services/api/src/modules/${slug}/routes.rs\n  - services/api/src/modules/${slug}/service.rs\n  - services/migrations/${migVer}_${slug}_slice.sql\n  - apps/web/src/lib/features/${slug}/${pascal}Workspace.svelte\nsymbols:\n  - ${pascal}Record\n  - ${pascal}Workspace\n---\n\n## Goal\nWire and verify the isolated \`${slug}\` vertical slice with PostgreSQL FORCE RLS and canonical Svelte 5 UI primitives.\n\n## Acceptance Criteria\n- [ ] Exported in \`services/api/src/modules/mod.rs\` and merged in \`services/api/src/lib.rs\`.\n- [ ] RBAC (403) and cross-tenant isolation (404) tests added.\n- [ ] \`pnpm board:sync\` and \`pnpm test\` pass.\n`
 		}
 	];
 }

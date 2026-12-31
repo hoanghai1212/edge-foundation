@@ -37,6 +37,7 @@ Project setup parameters (if any value is left as a placeholder, ask me before e
 - FIRST_SLICE: <slice-slug> (label: "<Slice Label>")
 - UI_LANGUAGE: <English | Vietnamese | Japanese | Bilingual EN/VI | ...>
 - DOCS_AND_TOOLS_LANGUAGE: <English | Vietnamese | Japanese | Bilingual EN/VI | ...>
+- TASK_TRACKER: <builtin-board | itsaplan | plane | github-issues>
 - SETUP_MCP: <auto-check | skip>
 - SETUP_ITSAPLAN: <local | existing | skip>
 - ITSAPLAN_PROJECT_KEY: <PROJECT_KEY>   # optional if SETUP_ITSAPLAN is not "skip"
@@ -186,6 +187,18 @@ pnpm docker:dev:up
 pnpm docker:exit:up
 ```
 
+## Built-in Module Taskboard (CodeGraph-Native, Zero Docker)
+
+Track tasks **inside Git**, grouped by module with a live visual UI — no external database needed, and **CodeGraph** natively indexes every link between `Task ID ↔ Module ↔ File ↔ Symbol` via `tasks/codegraph-index.ts`.
+
+```bash
+pnpm board                                                    # Interactive visual UI at http://127.0.0.1:4310
+pnpm task:list --module items --json                          # Fast agent/CLI lookup
+pnpm task:new --module items --title "Add search" --files "services/api/src/modules/items/routes.rs"
+pnpm task:move ITEMS-002 in_progress
+pnpm board:sync                                               # Regenerate tasks/codegraph-index.ts, index.json & board.html
+```
+
 ## Scaffold a New Vertical Slice
 
 ```bash
@@ -200,6 +213,7 @@ This template ships with ready-to-use instructions so AI agents (Antigravity, Cl
 - [docs/AI_AGENT_PLAYBOOK.md](docs/AI_AGENT_PLAYBOOK.md) — Decision tree, 5 step-by-step playbooks, anti-patterns, toolchain quirks & kickoff prompt template
 - [CLAUDE.md](CLAUDE.md), [.github/copilot-instructions.md](.github/copilot-instructions.md), [.cursor/rules/edge-foundation.mdc](.cursor/rules/edge-foundation.mdc) — Tool-specific entrypoints
 - [.agents/skills/](.agents/skills/build-vertical-slice/SKILL.md) — Workspace skills (`build-vertical-slice`, `add-portable-adapter`)
+- [.agents/rules/builtin-board.md](.agents/rules/builtin-board.md) — Built-in Git-backed Module Taskboard, visual UI & CodeGraph index (`tasks/codegraph-index.ts`)
 - [.agents/rules/itsaplan-tracking.md](.agents/rules/itsaplan-tracking.md) — Optional local `itsaplan` self-hosted setup, MCP connection & task/docs tracking lifecycle
 
 ## Deep-Dive Docs

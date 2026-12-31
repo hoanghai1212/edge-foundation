@@ -152,4 +152,29 @@ describe('architecture guardrails', () => {
 			seen.set(version, file);
 		}
 	});
+
+	it('keeps built-in module taskboard and CodeGraph index valid and in sync', async () => {
+		const { buildBoardSnapshot } = await import('./board/task-model.mjs');
+		const { renderCodeGraphIndexTs } = await import('./board/board-sync.mjs');
+		const snapshot = buildBoardSnapshot(ROOT_DIR);
+		assert.ok(snapshot.tasks.length >= 1, 'Expected at least one starter task under tasks/');
+
+		const indexJsonPath = resolve(ROOT_DIR, 'tasks/index.json');
+		const indexTsPath = resolve(ROOT_DIR, 'tasks/codegraph-index.ts');
+		const boardHtmlPath = resolve(ROOT_DIR, 'tasks/board.html');
+		assert.ok(existsSync(indexJsonPath), 'Missing tasks/index.json (run pnpm board:sync)');
+		assert.ok(existsSync(indexTsPath), 'Missing tasks/codegraph-index.ts (run pnpm board:sync)');
+		assert.ok(existsSync(boardHtmlPath), 'Missing tasks/board.html (run pnpm board:sync)');
+
+		assert.equal(
+			readFileSync(indexJsonPath, 'utf8'),
+			`${JSON.stringify(snapshot, null, 2)}\n`,
+			'tasks/index.json is out of sync — run pnpm board:sync'
+		);
+		assert.equal(
+			readFileSync(indexTsPath, 'utf8'),
+			renderCodeGraphIndexTs(snapshot),
+			'tasks/codegraph-index.ts is out of sync — run pnpm board:sync'
+		);
+	});
 });

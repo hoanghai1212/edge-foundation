@@ -14,6 +14,7 @@ Read the relevant guide before making changes:
 | Cloudflare Workers & Escape-Hatch portability rules | [.agents/rules/cloudflare-portability.md](.agents/rules/cloudflare-portability.md) |
 | Skill: Scaffold & wire a new vertical slice | [.agents/skills/build-vertical-slice/SKILL.md](.agents/skills/build-vertical-slice/SKILL.md) |
 | Skill: Add a new CF + Exit dual adapter | [.agents/skills/add-portable-adapter/SKILL.md](.agents/skills/add-portable-adapter/SKILL.md) |
+| Built-in Module Taskboard & CodeGraph index (`pnpm board`) | [.agents/rules/builtin-board.md](.agents/rules/builtin-board.md) |
 | Optional: Local `itsaplan` setup & task/docs tracking | [.agents/rules/itsaplan-tracking.md](.agents/rules/itsaplan-tracking.md) |
 
 ## Mandatory Architectural Invariants (Enforced by `pnpm test:arch`)
