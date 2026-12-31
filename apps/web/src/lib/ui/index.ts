@@ -8,7 +8,7 @@ export { default as EmptyState } from "./EmptyState.svelte";
 export { default as Input } from "./Input.svelte";
 export { default as Modal } from "./Modal.svelte";
 export { default as PageHeader } from "./PageHeader.svelte";
-export { default as Select } from "./Select.svelte";
+export { default as Select, type SelectOption } from "./Select.svelte";
 export { default as StatCard } from "./StatCard.svelte";
 export { default as Tabs, type TabItem } from "./Tabs.svelte";
 export { default as Textarea } from "./Textarea.svelte";

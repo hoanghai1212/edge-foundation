@@ -31,6 +31,98 @@ body {
   outline-offset: 2px;
 }
 
+/* Branded customizable <select> fallback mode (when Select is used with raw <option> children) */
+.ef-native-select {
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+.ef-native-select:hover:not(:disabled) {
+  border-color: var(--ef-border-strong);
+}
+
+@supports (appearance: base-select) {
+  .ef-native-select,
+  .ef-native-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .ef-native-select::picker(select) {
+    margin-top: 0.25rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--ef-border);
+    background: var(--ef-surface);
+    padding: 0.25rem;
+    box-shadow: 0 10px 30px rgb(15 23 42 / 0.12);
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 140ms ease-out,
+      transform 140ms ease-out,
+      overlay 140ms allow-discrete,
+      display 140ms allow-discrete;
+  }
+
+  @starting-style {
+    .ef-native-select:open::picker(select) {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
+  .ef-native-select::picker-icon {
+    color: var(--ef-ink-muted);
+    transition: transform 150ms ease;
+  }
+
+  .ef-native-select:open::picker-icon {
+    transform: rotate(180deg);
+  }
+
+  .ef-native-select option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.625rem;
+    font-size: 0.8125rem;
+    color: var(--ef-ink);
+    cursor: pointer;
+  }
+
+  .ef-native-select option:hover,
+  .ef-native-select option:focus-visible {
+    background: var(--ef-surface-muted);
+  }
+
+  .ef-native-select option:checked {
+    background: var(--ef-brand-soft);
+    color: var(--ef-brand-text);
+    font-weight: 600;
+  }
+
+  .ef-native-select option::checkmark {
+    color: var(--ef-brand);
+    order: 2;
+    margin-left: auto;
+  }
+}
+
+@supports not (appearance: base-select) {
+  .ef-native-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.65rem center;
+    background-size: 0.9rem;
+    padding-right: 2rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

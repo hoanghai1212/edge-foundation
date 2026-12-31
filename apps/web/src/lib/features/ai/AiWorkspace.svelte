@@ -15,7 +15,8 @@
     Select,
     Textarea,
     notifyError,
-    notifySuccess
+    notifySuccess,
+    type SelectOption
   } from "../../ui/index.js";
 
   let useCases = $state<AiUseCase[]>([]);
@@ -23,6 +24,16 @@
   let aiPrompt = $state("Summarize onboarding note for alice@example.com");
   let aiOutput = $state<AiCompletionResult | null>(null);
   let running = $state(false);
+
+  const useCaseOptions = $derived<ReadonlyArray<SelectOption>>(
+    useCases.length > 0
+      ? useCases.map((uc) => ({
+          value: uc.id,
+          label: uc.id,
+          description: uc.description
+        }))
+      : [{ value: "core.summarize", label: "core.summarize", description: "Summarize safely" }]
+  );
 
   async function loadUseCases(): Promise<void> {
     try {
@@ -60,11 +71,11 @@
   <div class="grid gap-4 lg:grid-cols-3">
     <Card title="Playground" class="lg:col-span-2">
       <form class="space-y-3" onsubmit={handleRun}>
-        <Select label="Registered Use Case" bind:value={aiUseCaseId}>
-          {#each useCases.length ? useCases : [{ id: "core.summarize", description: "Summarize safely" }] as uc (uc.id)}
-            <option value={uc.id}>{uc.id} — {uc.description}</option>
-          {/each}
-        </Select>
+        <Select
+          label="Registered Use Case"
+          bind:value={aiUseCaseId}
+          options={useCaseOptions}
+        />
         <Textarea label="Prompt" bind:value={aiPrompt} rows={4} />
         <Button type="submit" variant="primary" size="md" disabled={running}>
           {running ? "Running..." : "Run Completion"}

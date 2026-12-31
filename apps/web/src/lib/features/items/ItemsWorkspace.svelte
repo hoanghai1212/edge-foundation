@@ -11,8 +11,20 @@
     PageHeader,
     Select,
     notifyError,
-    notifySuccess
+    notifySuccess,
+    type SelectOption
   } from "../../ui/index.js";
+
+  const categoryOptions: ReadonlyArray<SelectOption> = [
+    { value: "infra", label: "infra" },
+    { value: "security", label: "security" },
+    { value: "domain", label: "domain" }
+  ];
+
+  const filterCategoryOptions: ReadonlyArray<SelectOption> = [
+    { value: "", label: "All categories" },
+    ...categoryOptions
+  ];
 
   let items = $state<ItemRecord[]>([]);
   let loading = $state(false);
@@ -76,11 +88,7 @@
   <Card title="Create Item">
     <form class="grid gap-3 sm:grid-cols-[1fr_180px_auto] sm:items-end" onsubmit={handleCreate}>
       <Input label="Name" bind:value={itemName} placeholder="Portable Widget" required />
-      <Select label="Category" bind:value={itemCategory}>
-        <option value="infra">infra</option>
-        <option value="security">security</option>
-        <option value="domain">domain</option>
-      </Select>
+      <Select label="Category" bind:value={itemCategory} options={categoryOptions} />
       <Button type="submit" variant="primary" size="md">Create Item</Button>
     </form>
   </Card>
@@ -89,12 +97,12 @@
     {#snippet actions()}
       <div class="flex flex-wrap items-center gap-2">
         <Input bind:value={search} placeholder="Search..." class="w-44 py-1.5 text-xs" />
-        <Select bind:value={filterCategory} class="w-32 py-1.5 text-xs">
-          <option value="">All</option>
-          <option value="infra">infra</option>
-          <option value="security">security</option>
-          <option value="domain">domain</option>
-        </Select>
+        <Select
+          bind:value={filterCategory}
+          options={filterCategoryOptions}
+          align="right"
+          class="w-36 py-1.5 text-xs"
+        />
       </div>
     {/snippet}
 

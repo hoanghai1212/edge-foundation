@@ -26,6 +26,7 @@ Read the relevant guide before making changes:
    - Domain slices (`services/api/src/modules/*` and non-AI routes in `apps/edge-gateway/src/app.ts`) must never call OpenAI, Anthropic, Ollama, or Workers AI directly. Register an `AiUseCaseDescriptor` and route through `AiPort` (`/api/v1/ai/complete`).
 4. **Canonical UI Primitives:**
    - Every `*Workspace.svelte` under `apps/web/src/lib/features/` must import shared primitives from `#lib/ui/index.js` (or relative `../../ui/index.js`) instead of hand-rolling raw controls. Note: SvelteKit 3 uses `#lib/*` (NOT `$lib/*`).
+   - Always pass `options={...}` to `<Select>` (custom accessible listbox) instead of raw `<option>` children so dropdowns never fall back to OS-native gray popups on Safari/Firefox/macOS WebViews.
 5. **Wrangler Best Practices:**
    - Use `wrangler.jsonc` (never `wrangler.toml`) for Workers. Always set current `compatibility_date`, `"compatibility_flags": ["nodejs_compat"]`, and `"observability": { "enabled": true }`. Never commit secrets in `vars`.
    - For `apps/web`, SvelteKit 3 / `@cloudflare/vite-plugin` v2 reads `apps/web/cloudflare.config.ts`.

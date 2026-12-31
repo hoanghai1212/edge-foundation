@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { ADMIN_NAV_GROUPS } from "../src/lib/shell/nav.js";
 import AppShell from "../src/lib/ui/AppShell.svelte";
 import EmptyState from "../src/lib/ui/EmptyState.svelte";
+import Select from "../src/lib/ui/Select.svelte";
 import StatCard from "../src/lib/ui/StatCard.svelte";
 import { clearToasts, getToasts, notifySuccess } from "../src/lib/ui/toast.svelte.js";
 
@@ -52,5 +53,30 @@ describe("canonical UI primitives", () => {
     const collapseBtn = screen.getByRole("button", { name: "Collapse sidebar" });
     await fireEvent.click(collapseBtn);
     expect(screen.getByRole("button", { name: "Expand sidebar" })).toBeTruthy();
+  });
+
+  it("renders custom accessible Select listbox with click and keyboard navigation", async () => {
+    const options = [
+      { value: "infra", label: "Infrastructure" },
+      { value: "security", label: "Security" },
+      { value: "domain", label: "Domain" }
+    ];
+    render(Select, { label: "Category", value: "infra", options });
+
+    const trigger = screen.getByRole("combobox", { name: "Category" });
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+
+    await fireEvent.click(trigger);
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    expect(screen.getByRole("listbox")).toBeTruthy();
+
+    await fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    await fireEvent.keyDown(trigger, { key: "Enter" });
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    expect(trigger.textContent).toContain("Security");
+
+    await fireEvent.click(trigger);
+    await fireEvent.keyDown(trigger, { key: "Escape" });
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
   });
 });

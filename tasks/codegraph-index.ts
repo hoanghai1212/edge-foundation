@@ -205,6 +205,7 @@ export const TASK_BY_ID: Readonly<Record<string, IndexedTask>> = {
     "files": [
       "apps/web/src/lib/shell/nav.ts",
       "apps/web/src/lib/ui/AppShell.svelte",
+      "apps/web/src/lib/ui/Select.svelte",
       "apps/web/src/routes/+layout.svelte",
       "apps/web/src/lib/features/dashboard/DashboardWorkspace.svelte",
       "apps/web/src/lib/features/items/ItemsWorkspace.svelte",
@@ -256,6 +257,9 @@ export const TASKS_BY_FILE: Readonly<Record<string, readonly string[]>> = {
   ],
   "apps/web/src/lib/ui/index.ts": [
     "WEB-001"
+  ],
+  "apps/web/src/lib/ui/Select.svelte": [
+    "WEB-002"
   ],
   "apps/web/src/routes/+layout.svelte": [
     "WEB-002"

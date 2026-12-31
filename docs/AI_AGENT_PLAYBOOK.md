@@ -74,7 +74,7 @@ Practical execution guide for **any AI coding agent** (Antigravity, Claude Code,
 
 ### Playbook E — Add UI Primitives or SvelteKit Screens
 1. If `ui-ux-pro-max` skill is installed, generate/check the design system, contrast, spacing, typography, and pre-delivery checklist first, and map tokens into `apps/web/src/app.css`.
-2. Create `apps/web/src/lib/ui/<Name>.svelte` with Svelte 5 (`$props()`, `Snippet`, `{@render}`) and Tailwind v4 tokens (`src/app.css`).
+2. Create `apps/web/src/lib/ui/<Name>.svelte` with Svelte 5 (`$props()`, `Snippet`, `{@render}`) and Tailwind v4 tokens (`src/app.css`). For dropdowns, always use `<Select options={...} />` from `#lib/ui/index.js` (accessible custom listbox — avoids OS-native gray popups across browsers).
 3. Export the component and types from `apps/web/src/lib/ui/index.ts`.
 4. Add unit tests in `apps/web/tests/primitives.test.ts`.
 5. Verify both builds: `pnpm run build:web:cf` and `pnpm run build:web:node`.
