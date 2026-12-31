@@ -1,0 +1,47 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "edge-foundation-gateway",
+  "main": "src/entry.cloudflare.ts",
+  "compatibility_date": "2026-12-31",
+  "compatibility_flags": ["nodejs_compat"],
+  "placement": {
+    "mode": "smart"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  },
+  "vars": {
+    "DOMAIN_API_URL": "https://api-origin.example.com",
+    "GATEWAY_REPLAY_WINDOW_SECS": "60",
+    "RATE_LIMIT_MAX_PER_MINUTE": "120",
+    "CB_FAILURE_THRESHOLD": "5",
+    "CB_COOLDOWN_MS": "15000",
+    "AI_MODEL": "@cf/meta/llama-3.1-8b-instruct",
+    "CORS_ALLOWED_ORIGINS": "https://app.example.com"
+  }
+  // Secrets (NEVER place in vars):
+  //   wrangler secret put GATEWAY_HMAC_SECRET
+  //
+  // Uncomment after running infra/cloudflare/setup-cf.sh:
+  // "kv_namespaces": [{ "binding": "KV", "id": "<YOUR_KV_ID>" }],
+  // "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "edge-foundation-assets" }],
+  // "queues": {
+  //   "producers": [{ "binding": "EVENTS_QUEUE", "queue": "edge-foundation-events" }],
+  //   "consumers": [{ "queue": "edge-foundation-events", "max_batch_size": 10, "max_retries": 3, "dead_letter_queue": "edge-foundation-dlq" }]
+  // },
+  // "ai": { "binding": "AI" },
+  // "hyperdrive": [
+  //   {
+  //     "binding": "HYPERDRIVE",
+  //     "id": "<YOUR_HYPERDRIVE_ID>",
+  //     "localConnectionString": "postgres://app_svc:dev@127.0.0.1:5432/app_db"
+  //   }
+  // ]
+}

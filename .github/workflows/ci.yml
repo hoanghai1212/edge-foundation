@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.8.1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Architecture, security & contract guardrails
+        run: |
+          pnpm run test:arch
+          pnpm run test:sec
+          pnpm run test:contracts
+
+      - name: TypeScript typecheck & unit tests
+        run: |
+          pnpm run typecheck:ts
+          pnpm run test:ts
+
+      - name: Web tests, check & dual-target builds
+        run: |
+          pnpm run test:web
+          pnpm run build:web:cf
+          pnpm run build:web:node
+
+      - name: Rust fmt, clippy & tests
+        run: |
+          pnpm run lint:rust
+          pnpm run test:rust

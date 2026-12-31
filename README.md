@@ -1,0 +1,168 @@
+# Edge Foundation
+
+A **Cloudflare-first, Exit-ready** hybrid full-stack starter template built around **Ports & Adapters** and automated architectural/security guardrails.  
+Ship globally on Cloudflare today — exit to Docker / VPS / Kubernetes in **< 30 minutes** without rewriting a single domain handler.
+
+- **Edge Gateway & BFF:** TypeScript + Hono (Web Standards) running natively on **Cloudflare Workers** or **Node.js / Docker**
+- **Domain Services:** Rust + Axum (`unsafe_code = "forbid"`) running on **Cloudflare Containers**, **Tunnel/VPC**, or **Docker Compose + Traefik v3**
+- **Frontend:** SvelteKit 3 (Svelte 5 + Tailwind v4) with dual adapter (`DEPLOY_TARGET=cloudflare` vs `DEPLOY_TARGET=node`)
+- **Data:** PostgreSQL 16 (`FORCE ROW LEVEL SECURITY`, migrator/runtime role split, Transactional Outbox, append-only `audit_events` with `ERRCODE '42501'`) via **Cloudflare Hyperdrive** or direct TLS pool
+
+---
+
+## Architecture Matrix (Cloudflare ↔ Escape Hatch)
+
+| Layer | Cloudflare Mode (Primary) | Escape-Hatch Mode (Exit) | Contract / Port |
+| --- | --- | --- | --- |
+| **Edge Gateway / BFF** | Cloudflare Workers (`entry.cloudflare.ts`) | Node.js + `@hono/node-server` (`entry.node.ts`) | Hono Web Standards + `RuntimePorts` |
+| **Domain Services** | Cloudflare Containers (`wrangler.containers.jsonc`) or Tunnel/VPC | Docker Compose / K8s + Traefik v3 | Rust Axum + HMAC Trust Contract |
+| **Frontend** | SvelteKit + `@sveltejs/adapter-cloudflare` | SvelteKit + `@sveltejs/adapter-node` | `DEPLOY_TARGET=cloudflare\|node` |
+| **Relational DB** | PostgreSQL 16 via **Hyperdrive** | PostgreSQL 16 direct TLS pool | `FORCE RLS` + `event_outbox` + Migrator/Runtime role split |
+| **KV / Rate Limit** | **Cloudflare KV** (`CfKvAdapter`) | **Valkey / Redis** ACL or InMemory (`RedisTcpKvAdapter`) | `KvPort` |
+| **Object Storage** | **Cloudflare R2** (`CfR2Adapter`) | **S3-compatible** RustFS / MinIO / AWS S3 (`S3CompatibleBlobAdapter`) | `BlobPort` (streaming) |
+| **Async Events** | **Cloudflare Queues** (`contentType: 'json'`) | **Webhook / NATS** + Postgres Transactional Outbox | `EventBusPort` (`EventEnvelope<T>`) |
+| **AI Gateway** | **Workers AI / AI Gateway** (`CfAiAdapter`) | **OpenAI-compatible / Ollama / vLLM** (`OpenAiCompatibleAiAdapter`) | `AiPort` + `AiUseCaseRegistry` |
+
+---
+
+## Bootstrap a New Project with an AI Agent
+
+Click **"Use this template"** on GitHub or paste this prompt into your AI coding agent (Antigravity, Claude Code, Codex, Cursor, or GitHub Copilot):
+
+```text
+Bootstrap a new project named <my-project> from the edge-foundation template:
+
+1. Clone https://github.com/hoanghai1212/edge-foundation.git into ./<my-project>
+   (skip cloning if this repository was already created via "Use this template"),
+   then reset Git history if cloned:
+     rm -rf .git && git init -b main
+
+2. Before editing any file, read:
+   - AGENTS.md
+   - docs/AI_AGENT_PLAYBOOK.md
+   - .agents/rules/five-gate-protocol.md
+   - .agents/rules/cloudflare-portability.md
+
+3. Customize project metadata while keeping ALL guardrails intact:
+   - Rename the root package and Worker names in:
+     - package.json
+     - apps/edge-gateway/wrangler.jsonc
+     - apps/edge-gateway/wrangler.containers.jsonc
+     - apps/web/cloudflare.config.ts
+     - .env.example (and infra/cloudflare/setup-cf.sh resource names)
+   - Optionally rename the @edge-foundation/* workspace scope consistently across packages/* and apps/*.
+
+4. Install dependencies, generate local dev secrets, and verify a green baseline:
+     pnpm install
+     pnpm env:init
+     pnpm test
+     pnpm run build:web:cf && pnpm run build:web:node
+
+5. Scaffold my first business vertical slice using:
+     pnpm slice:new -- <slice-slug> --label "<Slice Label>"
+   Wire it into services/api/src/modules/mod.rs and services/api/src/lib.rs,
+   keep PostgreSQL FORCE ROW LEVEL SECURITY + HMAC gateway trust intact,
+   build the UI using #lib/ui/index.js Svelte 5 primitives, and add tests
+   verifying RBAC (403) and cross-tenant isolation (404).
+
+6. Enforce Cloudflare-first + Exit-ready portability throughout:
+   - Never import cloudflare:* or raw Cloudflare bindings outside
+     packages/adapters-cloudflare/ and apps/edge-gateway/src/entry.cloudflare.ts.
+   - Never cross-import between services/api/src/modules/*.
+   - Route every AI call through the Single AI Gateway (/api/v1/ai/complete).
+   - Report all changed files and exact verification results when finished.
+```
+
+---
+
+## Repository Structure
+
+```text
+edge-foundation/
+├── packages/
+│   ├── platform-ports/       # Zero-dep Web-standard interfaces, EventEnvelope, AiUseCaseRegistry
+│   ├── security/             # Web Crypto HMAC-SHA256 gateway trust, constant-time compare, PII redaction, CSP, rate limiter
+│   ├── adapters-cloudflare/  # KV, R2, Queues, Workers AI, Hyperdrive/Container helpers
+│   └── adapters-node/        # InMemory + Redis/Valkey RESP2, S3 SigV4, Webhook/NATS, OpenAI-compatible AI
+├── apps/
+│   ├── edge-gateway/         # Portable Hono Edge Gateway (entry.cloudflare.ts + entry.node.ts + wrangler.jsonc)
+│   └── web/                  # SvelteKit 3 + Svelte 5 + Tailwind v4 dual-adapter UI + canonical primitives
+├── services/
+│   ├── crates/               # foundation-error, foundation-crypto, foundation-auth, foundation-db, foundation-bus
+│   ├── migrations/           # Outbox, immutable audit_events (42501), tenant RLS items slice
+│   ├── api/                  # Reference Rust Axum domain service (zero cross-module imports)
+│   └── Dockerfile.service    # Multi-stage non-root Rust build (Cloudflare Containers & Docker)
+├── infra/
+│   ├── cloudflare/           # setup-cf.sh provisioning helper
+│   ├── docker/               # docker-compose.dev.yml & hardened docker-compose.exit.yml (4 networks, 0 DB ports)
+│   ├── postgres/             # init-roles.sql & apply-hardening.sql
+│   └── traefik/              # traefik.yml & dynamic.yml (HTTP/3, security headers, rate limit)
+├── scripts/
+│   ├── arch-guardrails.test.ts   # Blocks CF lock-in, cross-module imports, direct AI calls, wrangler anti-patterns
+│   ├── sec-guardrails.test.ts    # Blocks secrets, Math.random, passThroughOnException, unsafe Rust, weak Docker/Compose
+│   ├── scaffold-slice.mjs        # Generate a new isolated vertical slice (Rust + SQL + Svelte + checklist)
+│   └── init-dev-env.mjs          # Generate cryptographically random .env & .dev.vars
+└── docs/
+    ├── AI_AGENT_PLAYBOOK.md
+    ├── ARCHITECTURE.md
+    ├── EXIT_CLOUDFLARE_RUNBOOK.md
+    ├── SECURITY_BASELINE.md
+    └── VERTICAL_SLICE_GUIDE.md
+```
+
+---
+
+## Quickstart (Zero-Dependency Local Mode)
+
+```bash
+# 1. Install dependencies & generate local secrets
+pnpm install
+pnpm env:init
+
+# 2. Run ALL guardrails, typechecks, unit tests, and Rust lints
+pnpm test
+
+# 3. Verify both SvelteKit deployment builds
+pnpm run build:web:cf
+pnpm run build:web:node
+
+# 4. Run locally (Node Escape-Hatch mode — works without Postgres/Docker/CF account)
+# Terminal A (Rust Axum Domain API on :8080)
+GATEWAY_HMAC_SECRET=$(grep GATEWAY_HMAC_SECRET .env | cut -d= -f2) pnpm dev:api
+# Terminal B (Portable Hono Edge Gateway on :8787)
+set -a && source .env && set +a && pnpm dev:gateway
+# Terminal C (SvelteKit Frontend on :5173)
+pnpm dev:web
+```
+
+## Full Local Stack or Escape-Hatch Deployment
+
+```bash
+# Local infra (Postgres 16 + Valkey + NATS + RustFS S3)
+pnpm docker:dev:up
+
+# Full hardened self-hosted Exit stack (Traefik + Node Gateway + Web + Rust API + DBs)
+pnpm docker:exit:up
+```
+
+## Scaffold a New Vertical Slice
+
+```bash
+pnpm slice:new -- orders --label "Orders" --dry-run
+pnpm slice:new -- orders --label "Orders"
+```
+
+## AI Agent Guide
+
+This template ships with ready-to-use instructions so AI agents (Antigravity, Claude Code, Codex, Cursor, GitHub Copilot) follow the architecture and guardrails automatically:
+- [AGENTS.md](AGENTS.md) — Canonical rules, invariants & verification gate
+- [docs/AI_AGENT_PLAYBOOK.md](docs/AI_AGENT_PLAYBOOK.md) — Decision tree, 5 step-by-step playbooks, anti-patterns, toolchain quirks & kickoff prompt template
+- [CLAUDE.md](CLAUDE.md), [.github/copilot-instructions.md](.github/copilot-instructions.md), [.cursor/rules/edge-foundation.mdc](.cursor/rules/edge-foundation.mdc) — Tool-specific entrypoints
+- [.agents/skills/](.agents/skills/build-vertical-slice/SKILL.md) — Workspace skills (`build-vertical-slice`, `add-portable-adapter`)
+
+## Deep-Dive Docs
+
+- [Architecture & Trust Contract](docs/ARCHITECTURE.md)
+- [Exit Cloudflare Runbook (< 30 Minutes)](docs/EXIT_CLOUDFLARE_RUNBOOK.md)
+- [Security Baseline](docs/SECURITY_BASELINE.md)
+- [Vertical Slice Guide](docs/VERTICAL_SLICE_GUIDE.md)

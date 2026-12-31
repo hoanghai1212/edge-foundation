@@ -1,0 +1,26 @@
+[package]
+name = "foundation-api"
+version = "0.1.0"
+edition = "2021"
+
+[lints]
+workspace = true
+
+[dependencies]
+axum.workspace = true
+chrono.workspace = true
+foundation-auth.workspace = true
+foundation-bus.workspace = true
+foundation-crypto.workspace = true
+foundation-db.workspace = true
+foundation-error.workspace = true
+http-body-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true

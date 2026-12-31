@@ -1,0 +1,47 @@
+http:
+  middlewares:
+    security-headers:
+      headers:
+        frameDeny: true
+        contentTypeNosniff: true
+        browserXssFilter: false
+        stsSeconds: 31536000
+        stsIncludeSubdomains: true
+        referrerPolicy: strict-origin-when-cross-origin
+        customResponseHeaders:
+          Cross-Origin-Opener-Policy: same-origin
+          Cross-Origin-Resource-Policy: same-origin
+          Permissions-Policy: "camera=(), microphone=(), geolocation=()"
+
+    api-rate-limit:
+      rateLimit:
+        average: 100
+        burst: 50
+
+  routers:
+    api-router:
+      rule: "PathPrefix(`/api`) || PathPrefix(`/health`)"
+      entryPoints:
+        - websecure
+      middlewares:
+        - security-headers
+        - api-rate-limit
+      service: edge-gateway
+
+    web-router:
+      rule: "PathPrefix(`/`)"
+      entryPoints:
+        - websecure
+      middlewares:
+        - security-headers
+      service: web
+
+  services:
+    edge-gateway:
+      loadBalancer:
+        servers:
+          - url: "http://edge-gateway:8787"
+    web:
+      loadBalancer:
+        servers:
+          - url: "http://web:3000"

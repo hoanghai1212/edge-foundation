@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.svelte-kit/
+.output/
+.wrangler/
+.cloudflare/
+coverage/
+
+# Rust
+services/target/
+target/
+
+# Local environment & secrets
+.env
+.env.local
+.env.*.local
+.dev.vars
+.dev.vars.*
+!.env.example
+!.dev.vars.example
+
+# Local databases & backups
+.pgdata/
+.pgbackups/
+
+# OS & editor
+.DS_Store
+*.log

@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "edge-foundation-domain-container",
+  "main": "src/entry.cloudflare.ts",
+  "compatibility_date": "2026-12-31",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": { "head_sampling_rate": 1 }
+  },
+  "containers": [
+    {
+      "class_name": "DomainApiContainer",
+      "image": "../../services/Dockerfile.service",
+      "instance_type": "basic",
+      "max_instances": 5
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "DOMAIN_CONTAINER",
+        "class_name": "DomainApiContainer"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["DomainApiContainer"]
+    }
+  ]
+}

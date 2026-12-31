@@ -1,0 +1,32 @@
+{
+  "name": "edge-foundation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.8.1",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "env:init": "node scripts/init-dev-env.mjs",
+    "slice:new": "node scripts/scaffold-slice.mjs",
+    "test:arch": "node --test scripts/arch-guardrails.test.ts",
+    "test:sec": "node --test scripts/sec-guardrails.test.ts",
+    "test:contracts": "node --test scripts/scaffold-slice.test.ts",
+    "typecheck:ts": "pnpm -r --filter \"./packages/*\" --filter \"@edge-foundation/edge-gateway\" run typecheck",
+    "test:ts": "pnpm -r --filter \"./packages/*\" --filter \"@edge-foundation/edge-gateway\" run test",
+    "test:web": "pnpm --filter @edge-foundation/web run test && pnpm --filter @edge-foundation/web run check",
+    "build:web:cf": "DEPLOY_TARGET=cloudflare pnpm --filter @edge-foundation/web run build",
+    "build:web:node": "DEPLOY_TARGET=node pnpm --filter @edge-foundation/web run build",
+    "lint:rust": "cargo fmt --manifest-path services/Cargo.toml --all -- --check && cargo clippy --manifest-path services/Cargo.toml --workspace --all-targets -- -D warnings",
+    "test:rust": "cargo test --manifest-path services/Cargo.toml --workspace",
+    "test": "pnpm run test:arch && pnpm run test:sec && pnpm run test:contracts && pnpm run typecheck:ts && pnpm run test:ts && pnpm run test:web && pnpm run lint:rust && pnpm run test:rust",
+    "dev:gateway": "pnpm --filter @edge-foundation/edge-gateway run dev:node",
+    "dev:web": "pnpm --filter @edge-foundation/web run dev",
+    "dev:api": "cargo run --manifest-path services/Cargo.toml -p foundation-api",
+    "docker:dev:up": "docker compose -f infra/docker/docker-compose.dev.yml up -d",
+    "docker:dev:down": "docker compose -f infra/docker/docker-compose.dev.yml down",
+    "docker:exit:up": "docker compose -f infra/docker/docker-compose.exit.yml up -d --build",
+    "docker:exit:down": "docker compose -f infra/docker/docker-compose.exit.yml down"
+  }
+}

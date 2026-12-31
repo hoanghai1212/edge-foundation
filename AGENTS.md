@@ -1,0 +1,45 @@
+# Engineering Rules (`edge-foundation`)
+
+This repository is a **Cloudflare-first, Exit-ready** hybrid foundation:
+- **Edge Gateway & BFF (`apps/edge-gateway`):** TypeScript + Hono running on **Cloudflare Workers** (`entry.cloudflare.ts`) or **Node.js / Docker** (`entry.node.ts`).
+- **Domain Services (`services/`):** Rust Axum workspace running on **Cloudflare Containers** or self-hosted **Docker Compose / Traefik v3 / K8s**.
+- **Frontend (`apps/web`):** SvelteKit 3 (Svelte 5 + Tailwind v4) with dual adapter (`DEPLOY_TARGET=cloudflare` via `cloudflare.config.ts` vs `DEPLOY_TARGET=node`).
+
+## Start Here (For AI Agents)
+Read the relevant guide before making changes:
+| Need | File |
+| --- | --- |
+| Full step-by-step playbooks, anti-patterns & toolchain quirks | [docs/AI_AGENT_PLAYBOOK.md](docs/AI_AGENT_PLAYBOOK.md) |
+| 5-Gate engineering workflow | [.agents/rules/five-gate-protocol.md](.agents/rules/five-gate-protocol.md) |
+| Cloudflare Workers & Escape-Hatch portability rules | [.agents/rules/cloudflare-portability.md](.agents/rules/cloudflare-portability.md) |
+| Skill: Scaffold & wire a new vertical slice | [.agents/skills/build-vertical-slice/SKILL.md](.agents/skills/build-vertical-slice/SKILL.md) |
+| Skill: Add a new CF + Exit dual adapter | [.agents/skills/add-portable-adapter/SKILL.md](.agents/skills/add-portable-adapter/SKILL.md) |
+
+## Mandatory Architectural Invariants (Enforced by `pnpm test:arch`)
+1. **Zero Vendor Lock-In outside Adapters:**
+   - Never import `cloudflare:*` or reference `KVNamespace`, `R2Bucket`, `Queue`, `Hyperdrive`, or `MessageBatch` outside `packages/adapters-cloudflare/` and `apps/edge-gateway/src/entry.cloudflare.ts`.
+   - All Edge routes and middleware must consume `@edge-foundation/platform-ports`.
+2. **Zero Cross-Module Imports:**
+   - Domain modules under `services/api/src/modules/*` must never import each other directly. Use traits in `services/api/src/ports/` or Transactional Outbox events.
+3. **Single AI Gateway:**
+   - Domain slices (`services/api/src/modules/*` and non-AI routes in `apps/edge-gateway/src/app.ts`) must never call OpenAI, Anthropic, Ollama, or Workers AI directly. Register an `AiUseCaseDescriptor` and route through `AiPort` (`/api/v1/ai/complete`).
+4. **Canonical UI Primitives:**
+   - Every `*Workspace.svelte` under `apps/web/src/lib/features/` must import shared primitives from `#lib/ui/index.js` (or relative `../../ui/index.js`) instead of hand-rolling raw controls. Note: SvelteKit 3 uses `#lib/*` (NOT `$lib/*`).
+5. **Wrangler Best Practices:**
+   - Use `wrangler.jsonc` (never `wrangler.toml`) for Workers. Always set current `compatibility_date`, `"compatibility_flags": ["nodejs_compat"]`, and `"observability": { "enabled": true }`. Never commit secrets in `vars`.
+   - For `apps/web`, SvelteKit 3 / `@cloudflare/vite-plugin` v2 reads `apps/web/cloudflare.config.ts`.
+
+## Security & Rust Hygiene (Enforced by `pnpm test:sec` & `pnpm lint:rust`)
+- **Zero-Trust Gateway <-> Domain HMAC:** Every request from Edge Gateway to Rust domain services is signed with HMAC-SHA256 (`x-gw-timestamp`, `x-gw-nonce`, `x-gw-signature`, `x-tenant-id`, `x-auth-subject`, `x-auth-permissions`) with a 60s replay window. Domain services fail closed unless `ALLOW_INSECURE_DEV_BYPASS=true` is explicitly set in local dev.
+- **PostgreSQL Defense-in-Depth:** Separate migrator vs runtime DML-only roles, enforce TLS for non-loopback hosts, always query tenant tables inside `begin_tenant_tx` (`FORCE ROW LEVEL SECURITY`), keep `audit_events` append-only (`ERRCODE '42501'`), and write events atomically to `event_outbox`.
+- **Web Crypto & Constant-Time Checks:** Never use `Math.random()` for tokens/nonces; always compare secrets via constant-time SHA-256 + `timingSafeEqual`. Never use `ctx.passThroughOnException()`.
+- **Rust:** `unsafe_code = "forbid"`, clippy `-D warnings`, zero `dbg!`, `todo!`, `unimplemented!`, avoid `.unwrap()`/`.expect()` in production `src/`, and respect `rustc 1.83` pinned lockfile versions + Axum 0.8 `/{id}` routes.
+- **Containers:** Every `Dockerfile*` must run as a non-root `USER` and define a `HEALTHCHECK`.
+
+## Verification Gate
+Before finishing any change, run:
+```bash
+pnpm test
+pnpm run build:web:cf && pnpm run build:web:node
+```
+If modifying Auth, HMAC headers, proxy routing, or Compose files, also run the live E2E smoke test between `apps/edge-gateway` and `services/api`.

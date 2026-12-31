@@ -1,0 +1,12 @@
+[package]
+name = "foundation-auth"
+version = "0.1.0"
+edition = "2021"
+
+[lints]
+workspace = true
+
+[dependencies]
+foundation-error.workspace = true
+serde.workspace = true
+uuid.workspace = true

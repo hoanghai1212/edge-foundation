@@ -1,0 +1,33 @@
+# syntax=docker/dockerfile:1.7
+# Reusable for BOTH Cloudflare Containers AND self-hosted Docker Compose / K8s.
+FROM rust:1.83-bookworm AS builder
+WORKDIR /app
+
+COPY Cargo.toml ./
+COPY crates ./crates
+COPY api ./api
+COPY migrations ./migrations
+
+ENV CARGO_PROFILE_RELEASE_LTO=off
+ENV CARGO_BUILD_JOBS=2
+
+RUN --mount=type=cache,target=/usr/local/cargo/registry \
+    --mount=type=cache,target=/app/target \
+    cargo build --release -p foundation-api && \
+    cp /app/target/release/foundation-api /usr/local/bin/foundation-api
+
+FROM debian:bookworm-slim AS runtime
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && \
+    rm -rf /var/lib/apt/lists/* && \
+    useradd --system --uid 10001 --no-create-home appuser
+
+COPY --from=builder /usr/local/bin/foundation-api /usr/local/bin/foundation-api
+USER appuser
+
+ENV DOMAIN_PORT=8080
+EXPOSE 8080
+
+HEALTHCHECK --interval=15s --timeout=3s --start-period=5s --retries=3 \
+  CMD curl -fsS http://127.0.0.1:8080/health || exit 1
+
+CMD ["/usr/local/bin/foundation-api"]

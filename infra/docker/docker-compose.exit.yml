@@ -1,0 +1,189 @@
+# Hardened Escape-Hatch Stack (Zero Cloudflare Dependency)
+# - 4 segmented networks (mesh-net & data-net are internal: true)
+# - ZERO host ports exposed for PostgreSQL, Valkey, NATS, or RustFS S3
+# - Non-root containers, cap_drop: ALL, no-new-privileges:true
+services:
+  traefik:
+    image: traefik:v3.2
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ../traefik/traefik.yml:/etc/traefik/traefik.yml:ro
+      - ../traefik/dynamic.yml:/etc/traefik/dynamic.yml:ro
+      - traefik-acme:/letsencrypt
+    networks:
+      - edge-net
+    depends_on:
+      - edge-gateway
+      - web
+
+  web:
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      ORIGIN: ${PUBLIC_ORIGIN:-https://app.example.com}
+    networks:
+      - edge-net
+
+  edge-gateway:
+    build:
+      context: ../..
+      dockerfile: apps/edge-gateway/Dockerfile
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      NODE_ENV: production
+      PORT: "8787"
+      DOMAIN_API_URL: http://api:8080
+      GATEWAY_HMAC_SECRET: ${GATEWAY_HMAC_SECRET:?set GATEWAY_HMAC_SECRET}
+      GATEWAY_REPLAY_WINDOW_SECS: ${GATEWAY_REPLAY_WINDOW_SECS:-60}
+      VALKEY_HOST: valkey
+      VALKEY_PORT: "6379"
+      VALKEY_USERNAME: ${VALKEY_USERNAME:-ef_app}
+      VALKEY_PASSWORD: ${VALKEY_PASSWORD:?set VALKEY_PASSWORD}
+      S3_ENDPOINT: http://rustfs:9000
+      S3_REGION: us-east-1
+      S3_BUCKET: ${S3_BUCKET:-app-assets}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?set S3_ACCESS_KEY_ID}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?set S3_SECRET_ACCESS_KEY}
+      AI_PROVIDER: ${AI_PROVIDER:-openai-compatible}
+      AI_BASE_URL: ${AI_BASE_URL:-http://host.docker.internal:11434/v1}
+      AI_MODEL: ${AI_MODEL:-llama3.2:3b}
+      AI_API_KEY: ${AI_API_KEY:-}
+    networks:
+      - edge-net
+      - mesh-net
+      - data-net
+      - egress-net
+    depends_on:
+      - api
+      - valkey
+
+  api:
+    build:
+      context: ../../services
+      dockerfile: Dockerfile.service
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      APP_ENV: production
+      DOMAIN_PORT: "8080"
+      GATEWAY_HMAC_SECRET: ${GATEWAY_HMAC_SECRET:?set GATEWAY_HMAC_SECRET}
+      GATEWAY_REPLAY_WINDOW_SECS: ${GATEWAY_REPLAY_WINDOW_SECS:-60}
+      DATABASE_URL: postgres://app_svc:${POSTGRES_APP_PASSWORD:?set POSTGRES_APP_PASSWORD}@postgres:5432/${POSTGRES_DB:-app_db}
+      DB_SSL_MODE: ${DB_SSL_MODE:-prefer}
+    networks:
+      - mesh-net
+      - data-net
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-app_db}
+      POSTGRES_USER: ${POSTGRES_ADMIN_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?set POSTGRES_ADMIN_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../postgres/init-roles.sql:/docker-entrypoint-initdb.d/01-init-roles.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_ADMIN_USER:-postgres} -d ${POSTGRES_DB:-app_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - data-net
+
+  valkey:
+    image: valkey/valkey:8-alpine
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    command:
+      - valkey-server
+      - --user
+      - default
+      - "off"
+      - --user
+      - ${VALKEY_USERNAME:-ef_app}
+      - "on"
+      - ">${VALKEY_PASSWORD:?set VALKEY_PASSWORD}"
+      - "~*"
+      - "+@all"
+      - "-@dangerous"
+      - "-@admin"
+    networks:
+      - data-net
+
+  nats:
+    image: nats:2-alpine
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    command: ["-js", "-m", "8222"]
+    networks:
+      - data-net
+
+  rustfs:
+    image: rustfs/rustfs:latest
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY_ID:?set S3_ACCESS_KEY_ID}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_ACCESS_KEY:?set S3_SECRET_ACCESS_KEY}
+    volumes:
+      - rustfsdata:/data
+    networks:
+      - data-net
+
+networks:
+  edge-net:
+  mesh-net:
+    internal: true
+  data-net:
+    internal: true
+  egress-net:
+
+volumes:
+  pgdata:
+  rustfsdata:
+  traefik-acme:

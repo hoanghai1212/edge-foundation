@@ -1,0 +1,33 @@
+{
+  "name": "@edge-foundation/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
+  "scripts": {
+    "dev": "vite dev --host 127.0.0.1 --port 5173",
+    "build": "svelte-kit sync && vite build",
+    "build:cf": "DEPLOY_TARGET=cloudflare svelte-kit sync && DEPLOY_TARGET=cloudflare vite build",
+    "build:node": "DEPLOY_TARGET=node svelte-kit sync && DEPLOY_TARGET=node vite build",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-cloudflare": "10.1.0",
+    "@sveltejs/adapter-node": "6.0.6",
+    "@sveltejs/kit": "3.4.1",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "@tailwindcss/vite": "4.3.5",
+    "@testing-library/svelte": "^5.4.2",
+    "@types/node": "26.6.12",
+    "jsdom": "^31.0.1",
+    "svelte": "5.60.0",
+    "svelte-check": "4.7.9",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

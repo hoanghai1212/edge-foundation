@@ -1,0 +1,12 @@
+---
+description: Canonical engineering rules for edge-foundation (Cloudflare-first, Exit-ready).
+alwaysApply: true
+---
+
+Read and follow `AGENTS.md` and `docs/AI_AGENT_PLAYBOOK.md` before editing files:
+- Zero Cloudflare lock-in outside `packages/adapters-cloudflare/` and `apps/edge-gateway/src/entry.cloudflare.ts`.
+- Zero cross-module imports under `services/api/src/modules/*`; use traits in `services/api/src/ports/` or Transactional Outbox events.
+- Route all AI inference through Single AI Gateway (`/api/v1/ai/complete` + `AiUseCaseRegistry`).
+- Every `*Workspace.svelte` must use canonical Svelte 5 primitives from `#lib/ui/index.js` (or `../../ui/index.js`).
+- Keep Edge <-> Domain HMAC canonical strings byte-for-byte identical between `packages/security` and `services/crates/foundation-crypto`.
+- Verify every change with `pnpm test` and `pnpm run build:web:cf && pnpm run build:web:node`.
