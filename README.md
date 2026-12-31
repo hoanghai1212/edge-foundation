@@ -67,8 +67,8 @@ Project setup parameters (if any value is left as a placeholder, ask me before e
 
 4. Check MCP server availability before configuring anything (when SETUP_MCP is not "skip"):
    - Inspect already-active MCP tools/servers in your current environment for:
-     Cloudflare, Svelte/SvelteKit, Rust docs.rs, and optional PostgreSQL/Supabase,
-     Chrome DevTools, and GitHub.
+     Cloudflare, Svelte/SvelteKit, shadcn (shadcn/shadcn-svelte registries),
+     Chrome DevTools, Rust docs.rs, and optional PostgreSQL/Supabase and GitHub.
    - Report a concise status table (Installed / Missing / Optional).
    - ONLY offer to install or configure MISSING MCP servers using official
      marketplace/plugin entries or verified official endpoints — ask before

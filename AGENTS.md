@@ -48,8 +48,10 @@ Read the relevant guide before making changes:
 - **Use when already installed:**
   - `cloudflare` MCP: retrieve latest Workers, Hyperdrive, KV, R2, Queues, Containers, and Wrangler docs/config.
   - `svelte` MCP: call `list-sections` → `get-documentation` for Svelte 5 / SvelteKit 3 APIs, then `svelte-autofixer` on newly edited `.svelte` files.
+  - `shadcn` MCP (`npx shadcn@latest mcp`): browse/install accessible Tailwind or Svelte registry components (e.g., `shadcn-svelte`) into `apps/web/src/lib/ui/` and re-export from `index.ts`.
+  - `chrome-devtools` MCP: live UI/DOM, console/network, accessibility (a11y), and Core Web Vitals checks against `apps/web`.
   - `docsrs` MCP: verify exact Rust crate APIs and trait bounds matching `services/Cargo.lock`.
-  - Optional: `postgres` / `supabase` MCP (schema/RLS checks), `chrome-devtools` MCP (live UI/perf/a11y QA), `github` MCP (PRs/CI checks).
+  - Optional: `postgres` / `supabase` MCP (schema/RLS checks), `github` MCP (PRs/CI checks).
 - **Fallback:** If an MCP server is unavailable or skipped, verify against local sources (`node_modules/@cloudflare/workers-types`, `node_modules/wrangler/config-schema.json`, `services/Cargo.lock`). Full protocol: [docs/AI_AGENT_PLAYBOOK.md](docs/AI_AGENT_PLAYBOOK.md).
 
 ## Verification Gate
