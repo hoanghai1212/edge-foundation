@@ -37,10 +37,8 @@ Project setup parameters (if any value is left as a placeholder, ask me before e
 - FIRST_SLICE: <slice-slug> (label: "<Slice Label>")
 - UI_LANGUAGE: <English | Vietnamese | Japanese | Bilingual EN/VI | ...>
 - DOCS_AND_TOOLS_LANGUAGE: <English | Vietnamese | Japanese | Bilingual EN/VI | ...>
-- TASK_TRACKER: <builtin-board | itsaplan | plane | github-issues>
+- TASK_TRACKER: <builtin-board | github-issues>
 - SETUP_MCP: <auto-check | skip>
-- SETUP_ITSAPLAN: <local | existing | skip>
-- ITSAPLAN_PROJECT_KEY: <PROJECT_KEY>   # optional if SETUP_ITSAPLAN is not "skip"
 
 1. Clone https://github.com/hoanghai1212/edge-foundation.git into ./<PROJECT_NAME>
    (skip cloning if this repository was already created via "Use this template"),
@@ -70,16 +68,11 @@ Project setup parameters (if any value is left as a placeholder, ask me before e
 4. Check MCP server availability before configuring anything (when SETUP_MCP is not "skip"):
    - Inspect already-active MCP tools/servers in your current environment for:
      Cloudflare, Svelte/SvelteKit, Rust docs.rs, and optional PostgreSQL/Supabase,
-     Chrome DevTools, GitHub, and It's a Plan (itsaplan).
+     Chrome DevTools, and GitHub.
    - Report a concise status table (Installed / Missing / Optional).
    - ONLY offer to install or configure MISSING MCP servers using official
      marketplace/plugin entries or verified official endpoints — ask before
      modifying user-level configs or starting OAuth/login flows.
-   - If SETUP_ITSAPLAN is "local" and itsaplan is not already running/connected,
-     follow .agents/rules/itsaplan-tracking.md (clone https://github.com/croffasia/itsaplan.git,
-     run `bun install && bun run setup`, choose "Try it" with Docker, connect MCP via a
-     Personal API Key on localhost or OAuth on HTTPS, and set ITSAPLAN_PROJECT_KEY).
-     If SETUP_ITSAPLAN is "skip", leave it disabled.
    - NEVER duplicate existing working MCP entries and NEVER commit API keys or
      tokens into repo files (.mcp.json, .cursor/mcp.json, etc.).
    - If an MCP server is unavailable or skipped, continue cleanly using local
@@ -214,7 +207,6 @@ This template ships with ready-to-use instructions so AI agents (Antigravity, Cl
 - [CLAUDE.md](CLAUDE.md), [.github/copilot-instructions.md](.github/copilot-instructions.md), [.cursor/rules/edge-foundation.mdc](.cursor/rules/edge-foundation.mdc) — Tool-specific entrypoints
 - [.agents/skills/](.agents/skills/build-vertical-slice/SKILL.md) — Workspace skills (`build-vertical-slice`, `add-portable-adapter`)
 - [.agents/rules/builtin-board.md](.agents/rules/builtin-board.md) — Built-in Git-backed Module Taskboard, visual UI & CodeGraph index (`tasks/codegraph-index.ts`)
-- [.agents/rules/itsaplan-tracking.md](.agents/rules/itsaplan-tracking.md) — Optional local `itsaplan` self-hosted setup, MCP connection & task/docs tracking lifecycle
 
 ## Deep-Dive Docs
 

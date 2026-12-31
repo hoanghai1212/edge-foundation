@@ -1,6 +1,6 @@
 # Built-in Module Taskboard & CodeGraph Index (`tasks/`)
 
-Default **zero-dependency, Git-backed** task tracking grouped by module. Unlike external databases (Plane, Linear, Huly, `itsaplan`), tasks live right inside the repository so **CodeGraph** and AI agents can trace every task directly to modules, files, and code symbols.
+Default **zero-dependency, Git-backed** task tracking grouped by module. Unlike external issue databases, tasks live right inside the repository so **CodeGraph** and AI agents can trace every task directly to modules, files, and code symbols.
 
 ## Commands
 - `pnpm board` — Start the interactive visual UI on `http://127.0.0.1:4310` (Module View, Kanban, Architecture Map, create/update tasks live).
