@@ -36,6 +36,12 @@ Read the relevant guide before making changes:
 - **Rust:** `unsafe_code = "forbid"`, clippy `-D warnings`, zero `dbg!`, `todo!`, `unimplemented!`, avoid `.unwrap()`/`.expect()` in production `src/`, and respect `rustc 1.83` pinned lockfile versions + Axum 0.8 `/{id}` routes.
 - **Containers:** Every `Dockerfile*` must run as a non-root `USER` and define a `HEALTHCHECK`.
 
+## Language & Localization Policy
+- **Configured languages (set during bootstrap):** `UI_LANGUAGE: English`, `DOCS_AND_TOOLS_LANGUAGE: English` (update these two values when bootstrapping a project in another language, e.g., Vietnamese, Japanese, or Bilingual EN/VI).
+- Localize user-facing UI copy (`apps/web/src/lib/features/*`, routes, empty states, toasts, user-visible API messages) to `UI_LANGUAGE` without exposing raw crypto/DB/infra jargon.
+- Localize docs, AI guides, CLI output/help (`scripts/*.mjs`), generated checklists, and guardrail hints to `DOCS_AND_TOOLS_LANGUAGE`.
+- Always keep code identifiers, file paths, env var names, SQL/API field names, HTTP/error codes, and Wrangler/Docker config keys in English.
+
 ## Verification Gate
 Before finishing any change, run:
 ```bash

@@ -30,9 +30,15 @@ Ship globally on Cloudflare today — exit to Docker / VPS / Kubernetes in **< 3
 Click **"Use this template"** on GitHub or paste this prompt into your AI coding agent (Antigravity, Claude Code, Codex, Cursor, or GitHub Copilot):
 
 ```text
-Bootstrap a new project named <my-project> from the edge-foundation template:
+Bootstrap a new project from the edge-foundation template.
 
-1. Clone https://github.com/hoanghai1212/edge-foundation.git into ./<my-project>
+Project setup parameters (if any value is left as a placeholder, ask me before editing):
+- PROJECT_NAME: <my-project>
+- FIRST_SLICE: <slice-slug> (label: "<Slice Label>")
+- UI_LANGUAGE: <English | Vietnamese | Japanese | Bilingual EN/VI | ...>
+- DOCS_AND_TOOLS_LANGUAGE: <English | Vietnamese | Japanese | Bilingual EN/VI | ...>
+
+1. Clone https://github.com/hoanghai1212/edge-foundation.git into ./<PROJECT_NAME>
    (skip cloning if this repository was already created via "Use this template"),
    then reset Git history if cloned:
      rm -rf .git && git init -b main
@@ -43,7 +49,21 @@ Bootstrap a new project named <my-project> from the edge-foundation template:
    - .agents/rules/five-gate-protocol.md
    - .agents/rules/cloudflare-portability.md
 
-3. Customize project metadata while keeping ALL guardrails intact:
+3. Ask me to confirm any unfilled parameter above (especially UI_LANGUAGE and
+   DOCS_AND_TOOLS_LANGUAGE), then apply the language policy:
+   - Record UI_LANGUAGE and DOCS_AND_TOOLS_LANGUAGE in AGENTS.md so all future
+     AI sessions follow the same choice automatically.
+   - Localize user-facing UI copy (apps/web/src/lib/features/*, routes, labels,
+     empty states, toasts, and user-visible API error messages) to UI_LANGUAGE
+     — never expose raw crypto, database, or infrastructure jargon in the UI.
+   - Localize developer docs and CLI/tooling messages (README.md, docs/*,
+     AGENTS.md, .agents/*, console output/help in scripts/init-dev-env.mjs &
+     scripts/scaffold-slice.mjs, generated docs/slices/*-checklist.md, and
+     human-readable hints in scripts/*-guardrails.test.ts) to DOCS_AND_TOOLS_LANGUAGE.
+   - ALWAYS keep code identifiers, file paths, env var names, SQL/API field names,
+     HTTP/error codes, and Wrangler/Docker config keys in English.
+
+4. Customize project metadata while keeping ALL guardrails intact:
    - Rename the root package and Worker names in:
      - package.json
      - apps/edge-gateway/wrangler.jsonc
@@ -52,20 +72,20 @@ Bootstrap a new project named <my-project> from the edge-foundation template:
      - .env.example (and infra/cloudflare/setup-cf.sh resource names)
    - Optionally rename the @edge-foundation/* workspace scope consistently across packages/* and apps/*.
 
-4. Install dependencies, generate local dev secrets, and verify a green baseline:
+5. Install dependencies, generate local dev secrets, and verify a green baseline:
      pnpm install
      pnpm env:init
      pnpm test
      pnpm run build:web:cf && pnpm run build:web:node
 
-5. Scaffold my first business vertical slice using:
-     pnpm slice:new -- <slice-slug> --label "<Slice Label>"
+6. Scaffold my first business vertical slice using:
+     pnpm slice:new -- <FIRST_SLICE> --label "<Slice Label>"
    Wire it into services/api/src/modules/mod.rs and services/api/src/lib.rs,
    keep PostgreSQL FORCE ROW LEVEL SECURITY + HMAC gateway trust intact,
    build the UI using #lib/ui/index.js Svelte 5 primitives, and add tests
    verifying RBAC (403) and cross-tenant isolation (404).
 
-6. Enforce Cloudflare-first + Exit-ready portability throughout:
+7. Enforce Cloudflare-first + Exit-ready portability throughout:
    - Never import cloudflare:* or raw Cloudflare bindings outside
      packages/adapters-cloudflare/ and apps/edge-gateway/src/entry.cloudflare.ts.
    - Never cross-import between services/api/src/modules/*.
