@@ -42,6 +42,15 @@ Read the relevant guide before making changes:
 - Localize docs, AI guides, CLI output/help (`scripts/*.mjs`), generated checklists, and guardrail hints to `DOCS_AND_TOOLS_LANGUAGE`.
 - Always keep code identifiers, file paths, env var names, SQL/API field names, HTTP/error codes, and Wrangler/Docker config keys in English.
 
+## MCP Tooling Policy (Check Before Setup)
+- **Always audit first:** Before proposing or installing any MCP server, check which MCP servers are already active in the current agent session/client config and report `Installed` / `Missing` / `Optional`. Never duplicate or overwrite working entries, never modify user-level config without confirmation, and never commit API keys/tokens into repo files (`.mcp.json`, `.cursor/mcp.json`, etc.).
+- **Use when already installed:**
+  - `cloudflare` MCP: retrieve latest Workers, Hyperdrive, KV, R2, Queues, Containers, and Wrangler docs/config.
+  - `svelte` MCP: call `list-sections` → `get-documentation` for Svelte 5 / SvelteKit 3 APIs, then `svelte-autofixer` on newly edited `.svelte` files.
+  - `docsrs` MCP: verify exact Rust crate APIs and trait bounds matching `services/Cargo.lock`.
+  - Optional: `postgres` / `supabase` MCP (schema/RLS checks), `chrome-devtools` MCP (live UI/perf/a11y QA), `github` MCP (PRs/CI checks).
+- **Fallback:** If an MCP server is unavailable or skipped, verify against local sources (`node_modules/@cloudflare/workers-types`, `node_modules/wrangler/config-schema.json`, `services/Cargo.lock`). Full protocol: [docs/AI_AGENT_PLAYBOOK.md](docs/AI_AGENT_PLAYBOOK.md).
+
 ## Verification Gate
 Before finishing any change, run:
 ```bash

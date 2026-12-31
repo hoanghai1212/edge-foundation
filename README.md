@@ -37,6 +37,7 @@ Project setup parameters (if any value is left as a placeholder, ask me before e
 - FIRST_SLICE: <slice-slug> (label: "<Slice Label>")
 - UI_LANGUAGE: <English | Vietnamese | Japanese | Bilingual EN/VI | ...>
 - DOCS_AND_TOOLS_LANGUAGE: <English | Vietnamese | Japanese | Bilingual EN/VI | ...>
+- SETUP_MCP: <auto-check | skip>
 
 1. Clone https://github.com/hoanghai1212/edge-foundation.git into ./<PROJECT_NAME>
    (skip cloning if this repository was already created via "Use this template"),
@@ -63,7 +64,20 @@ Project setup parameters (if any value is left as a placeholder, ask me before e
    - ALWAYS keep code identifiers, file paths, env var names, SQL/API field names,
      HTTP/error codes, and Wrangler/Docker config keys in English.
 
-4. Customize project metadata while keeping ALL guardrails intact:
+4. Check MCP server availability before configuring anything (when SETUP_MCP is not "skip"):
+   - Inspect already-active MCP tools/servers in your current environment for:
+     Cloudflare, Svelte/SvelteKit, Rust docs.rs, and optional PostgreSQL/Supabase,
+     Chrome DevTools, and GitHub.
+   - Report a concise status table (Installed / Missing / Optional).
+   - ONLY offer to install or configure MISSING MCP servers using official
+     marketplace/plugin entries or verified official endpoints — ask before
+     modifying user-level configs or starting OAuth/login flows.
+   - NEVER duplicate existing working MCP entries and NEVER commit API keys or
+     tokens into repo files (.mcp.json, .cursor/mcp.json, etc.).
+   - If an MCP server is unavailable or skipped, continue cleanly using local
+     sources (@cloudflare/workers-types, wrangler config schema, Cargo.lock).
+
+5. Customize project metadata while keeping ALL guardrails intact:
    - Rename the root package and Worker names in:
      - package.json
      - apps/edge-gateway/wrangler.jsonc
@@ -72,25 +86,25 @@ Project setup parameters (if any value is left as a placeholder, ask me before e
      - .env.example (and infra/cloudflare/setup-cf.sh resource names)
    - Optionally rename the @edge-foundation/* workspace scope consistently across packages/* and apps/*.
 
-5. Install dependencies, generate local dev secrets, and verify a green baseline:
+6. Install dependencies, generate local dev secrets, and verify a green baseline:
      pnpm install
      pnpm env:init
      pnpm test
      pnpm run build:web:cf && pnpm run build:web:node
 
-6. Scaffold my first business vertical slice using:
+7. Scaffold my first business vertical slice using:
      pnpm slice:new -- <FIRST_SLICE> --label "<Slice Label>"
    Wire it into services/api/src/modules/mod.rs and services/api/src/lib.rs,
    keep PostgreSQL FORCE ROW LEVEL SECURITY + HMAC gateway trust intact,
    build the UI using #lib/ui/index.js Svelte 5 primitives, and add tests
    verifying RBAC (403) and cross-tenant isolation (404).
 
-7. Enforce Cloudflare-first + Exit-ready portability throughout:
+8. Enforce Cloudflare-first + Exit-ready portability throughout:
    - Never import cloudflare:* or raw Cloudflare bindings outside
      packages/adapters-cloudflare/ and apps/edge-gateway/src/entry.cloudflare.ts.
    - Never cross-import between services/api/src/modules/*.
    - Route every AI call through the Single AI Gateway (/api/v1/ai/complete).
-   - Report all changed files and exact verification results when finished.
+   - Report all changed files, MCP status, and exact verification results when finished.
 ```
 
 ---

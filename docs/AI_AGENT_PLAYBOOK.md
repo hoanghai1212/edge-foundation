@@ -97,7 +97,36 @@ Rules:
 
 ---
 
-## 4. Hard "NEVER DO" Table (Enforced by Guardrails)
+## 4. MCP Server Audit & Setup Protocol (Check Before Setup)
+
+Before installing or configuring any MCP server, **always check what is already present** in the user's agent environment. Never blindly overwrite configs, never install duplicates, and never commit secrets into repo MCP files.
+
+### Step 1 — Detect Active MCP Servers
+Inspect the active tool list in your current session and, if needed, check the client's native plugin/marketplace catalog or local config (without printing secrets):
+- **Antigravity:** inspect active MCP servers and plugin marketplace entries.
+- **Claude Code:** check configured servers via `claude mcp list` or `.mcp.json` (keys/names only).
+- **Cursor / VS Code / Codex:** check existing server names in `.cursor/mcp.json`, `.vscode/mcp.json`, or client settings (names only — never dump tokens).
+
+### Step 2 — Print a Concise Status Table & Configure Only What Is Missing
+
+| Tool / Stack | Priority | When Installed — How to Use | Fallback When Missing |
+| --- | --- | --- | --- |
+| **Cloudflare** (`cloudflare`) | Recommended | Retrieve latest Workers, Hyperdrive, KV, R2, Queues, Containers, and Wrangler config docs before editing bindings. | Check `node_modules/@cloudflare/workers-types` and `node_modules/wrangler/config-schema.json`. |
+| **Svelte / SvelteKit** (`svelte`) | Recommended | Run `list-sections` → `get-documentation` for Svelte 5 / SvelteKit 3 runes & routing, then `svelte-autofixer` on edited `.svelte` files. | Inspect installed `@sveltejs/kit` / `svelte` types & `pnpm --filter @edge-foundation/web check`. |
+| **Rust `docs.rs`** (`docsrs`) | Recommended | Verify exact crate APIs, signatures, and trait bounds matching `services/Cargo.lock`. | Inspect crate source in Cargo cache & validate with `cargo clippy -- -D warnings`. |
+| **PostgreSQL / Supabase** (`postgres` / `supabase`) | Optional | Inspect schemas, RLS policies (`FORCE ROW LEVEL SECURITY`), migrations, and query plans. | Use `psql` against local Docker Postgres (`infra/docker/docker-compose.dev.yml`). |
+| **Chrome DevTools** (`chrome-devtools`) | Optional | Visual/DOM checks, console/network inspection, a11y & LCP audits against running `apps/web`. | Verify build + Vitest component tests and request manual browser QA. |
+| **GitHub** (`github`) | Optional | Manage template repos, PRs, reviews, and CI workflow logs. | Use local `gh` CLI when authenticated. |
+
+Setup rules when a server is **Missing**:
+1. Present the status table and ask the user which missing servers they want enabled.
+2. Prefer **official plugin/marketplace entries** or **verified official server docs/endpoints** — never guess unverified third-party packages.
+3. Ask before modifying user-level config files or triggering OAuth/login flows.
+4. Use OAuth or environment-variable references (`${ENV_VAR}`), **never** hardcoded tokens or API keys in committed files.
+
+---
+
+## 5. Hard "NEVER DO" Table (Enforced by Guardrails)
 
 | Forbidden Pattern | Blocked By | Compliant Alternative |
 | --- | --- | --- |
@@ -115,7 +144,7 @@ Rules:
 
 ---
 
-## 5. Known Toolchain Quirks & Pitfalls
+## 6. Known Toolchain Quirks & Pitfalls
 
 1. **Rust `1.83.0` MSRV:** `services/Cargo.lock` pins transitive crates away from `edition2024` (`home 0.5.11`, `base64ct 1.7.3`, `indexmap 2.13.1`, `hashbrown 0.16.1`, `icu_* 2.0.x`, `writeable 0.6.1`, `hyper-util 0.1.20`). Avoid blanket `cargo update` while targeting `rustc 1.83`.
 2. **Offline SQLx builds:** Do not enable the `macros` feature or `sqlx::query!` so `cargo clippy` and `cargo test` run cleanly without a live Postgres instance.
@@ -136,9 +165,10 @@ Rules:
 
 ---
 
-## 6. Definition of Done Checklist
+## 7. Definition of Done Checklist
 
 - [ ] Inspected canonical source files for env vars, headers, routes, and bindings (Gate 1 — zero memory).
+- [ ] Audited available MCP servers before proposing any MCP setup (no duplicates, no hardcoded secrets).
 - [ ] Placed code in the right layer per the Decision Tree with zero leaked vendor lock-in.
 - [ ] Respected `UI_LANGUAGE` and `DOCS_AND_TOOLS_LANGUAGE` from `AGENTS.md` (with code/schemas kept in English).
 - [ ] Added unit/integration tests for new behavior and regressions (RBAC/BOLA/PII/TTL where applicable).
@@ -154,12 +184,13 @@ Rules:
 
 ---
 
-## 7. Quick Task Prompt Template
+## 8. Quick Task Prompt Template
 
 ```text
 Read AGENTS.md and docs/AI_AGENT_PLAYBOOK.md first.
 Task: <describe feature or bugfix>.
 Constraints:
+- Check available MCP servers first (cloudflare, svelte, docsrs, etc.) and use installed ones; ask before setting up missing ones.
 - Respect UI_LANGUAGE and DOCS_AND_TOOLS_LANGUAGE configured in AGENTS.md (keep code identifiers & schemas in English).
 - Stay Cloudflare-first + Exit-ready (use @edge-foundation/platform-ports; ship both CF & Node adapters when adding infra).
 - Zero cross-module imports in services/api/src/modules/*.
