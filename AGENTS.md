@@ -43,16 +43,17 @@ Read the relevant guide before making changes:
 - Localize docs, AI guides, CLI output/help (`scripts/*.mjs`), generated checklists, and guardrail hints to `DOCS_AND_TOOLS_LANGUAGE`.
 - Always keep code identifiers, file paths, env var names, SQL/API field names, HTTP/error codes, and Wrangler/Docker config keys in English.
 
-## MCP Tooling Policy (Check Before Setup)
-- **Always audit first:** Before proposing or installing any MCP server, check which MCP servers are already active in the current agent session/client config and report `Installed` / `Missing` / `Optional`. Never duplicate or overwrite working entries, never modify user-level config without confirmation, and never commit API keys/tokens into repo files (`.mcp.json`, `.cursor/mcp.json`, etc.).
+## MCP & UI Skill Policy (Check Before Setup)
+- **Always audit first:** Before proposing or installing any MCP server or UI skill, check what is already active in the current agent session/client config and report `Installed` / `Missing` / `Optional`. Never duplicate or overwrite working entries, never modify user-level config without confirmation, and never commit API keys/tokens into repo files (`.mcp.json`, `.cursor/mcp.json`, etc.).
 - **Use when already installed:**
   - `cloudflare` MCP: retrieve latest Workers, Hyperdrive, KV, R2, Queues, Containers, and Wrangler docs/config.
   - `svelte` MCP: call `list-sections` → `get-documentation` for Svelte 5 / SvelteKit 3 APIs, then `svelte-autofixer` on newly edited `.svelte` files.
   - `shadcn` MCP (`npx shadcn@latest mcp`): browse/install accessible Tailwind or Svelte registry components (e.g., `shadcn-svelte`) into `apps/web/src/lib/ui/` and re-export from `index.ts`.
+  - `ui-ux-pro-max` skill (`nextlevelbuilder/ui-ux-pro-max-skill`): generate tailored design systems, palettes, typography, spacing, and pre-delivery checklists — apply tokens in `apps/web/src/app.css` and `apps/web/src/lib/ui/`, never bypass `#lib/ui/index.js`.
   - `chrome-devtools` MCP: live UI/DOM, console/network, accessibility (a11y), and Core Web Vitals checks against `apps/web`.
   - `docsrs` MCP: verify exact Rust crate APIs and trait bounds matching `services/Cargo.lock`.
   - Optional: `postgres` / `supabase` MCP (schema/RLS checks), `github` MCP (PRs/CI checks).
-- **Fallback:** If an MCP server is unavailable or skipped, verify against local sources (`node_modules/@cloudflare/workers-types`, `node_modules/wrangler/config-schema.json`, `services/Cargo.lock`). Full protocol: [docs/AI_AGENT_PLAYBOOK.md](docs/AI_AGENT_PLAYBOOK.md).
+- **Fallback:** If an MCP server or skill is unavailable or skipped, verify against local sources (`node_modules/@cloudflare/workers-types`, `node_modules/wrangler/config-schema.json`, `services/Cargo.lock`, and `apps/web/src/app.css`). Full protocol: [docs/AI_AGENT_PLAYBOOK.md](docs/AI_AGENT_PLAYBOOK.md).
 
 ## Verification Gate
 Before finishing any change, run:

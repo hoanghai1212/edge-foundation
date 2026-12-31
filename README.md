@@ -39,6 +39,7 @@ Project setup parameters (if any value is left as a placeholder, ask me before e
 - DOCS_AND_TOOLS_LANGUAGE: <English | Vietnamese | Japanese | Bilingual EN/VI | ...>
 - TASK_TRACKER: <builtin-board | github-issues>
 - SETUP_MCP: <auto-check | skip>
+- SETUP_UI_UX_SKILL: <auto-check | skip>
 
 1. Clone https://github.com/hoanghai1212/edge-foundation.git into ./<PROJECT_NAME>
    (skip cloning if this repository was already created via "Use this template"),
@@ -73,6 +74,15 @@ Project setup parameters (if any value is left as a placeholder, ask me before e
    - ONLY offer to install or configure MISSING MCP servers using official
      marketplace/plugin entries or verified official endpoints — ask before
      modifying user-level configs or starting OAuth/login flows.
+   - Also check whether `ui-ux-pro-max` skill is installed (check
+     `.agents/skills/ui-ux-pro-max`, `.claude/skills/ui-ux-pro-max`,
+     `~/.agents/skills/ui-ux-pro-max`, or `command -v uipro`). If missing and
+     SETUP_UI_UX_SKILL is not "skip", offer to install it via
+     `npm install -g ui-ux-pro-max-cli` (requires Python 3.x) and run
+     `uipro init --ai <antigravity|claude|cursor|codex|copilot|gemini|all>`
+     (or Claude Code plugin: `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`).
+     Apply generated design tokens to `apps/web/src/app.css` and `apps/web/src/lib/ui/`
+     without bypassing `#lib/ui/index.js`.
    - NEVER duplicate existing working MCP entries and NEVER commit API keys or
      tokens into repo files (.mcp.json, .cursor/mcp.json, etc.).
    - If an MCP server is unavailable or skipped, continue cleanly using local

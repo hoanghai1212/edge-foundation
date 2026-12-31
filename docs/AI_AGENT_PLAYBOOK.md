@@ -73,10 +73,11 @@ Practical execution guide for **any AI coding agent** (Antigravity, Claude Code,
 4. Run a **live E2E smoke test** between `edge-gateway` (`:18787`) and `foundation-api` (`:18080`).
 
 ### Playbook E — Add UI Primitives or SvelteKit Screens
-1. Create `apps/web/src/lib/ui/<Name>.svelte` with Svelte 5 (`$props()`, `Snippet`, `{@render}`) and Tailwind v4 tokens (`src/app.css`).
-2. Export the component and types from `apps/web/src/lib/ui/index.ts`.
-3. Add unit tests in `apps/web/tests/primitives.test.ts`.
-4. Verify both builds: `pnpm run build:web:cf` and `pnpm run build:web:node`.
+1. If `ui-ux-pro-max` skill is installed, generate/check the design system, contrast, spacing, typography, and pre-delivery checklist first, and map tokens into `apps/web/src/app.css`.
+2. Create `apps/web/src/lib/ui/<Name>.svelte` with Svelte 5 (`$props()`, `Snippet`, `{@render}`) and Tailwind v4 tokens (`src/app.css`).
+3. Export the component and types from `apps/web/src/lib/ui/index.ts`.
+4. Add unit tests in `apps/web/tests/primitives.test.ts`.
+5. Verify both builds: `pnpm run build:web:cf` and `pnpm run build:web:node`.
 
 ---
 
@@ -114,6 +115,7 @@ Inspect the active tool list in your current session and, if needed, check the c
 | **Cloudflare** (`cloudflare`) | Recommended | Retrieve latest Workers, Hyperdrive, KV, R2, Queues, Containers, and Wrangler config docs before editing bindings. | Check `node_modules/@cloudflare/workers-types` and `node_modules/wrangler/config-schema.json`. |
 | **Svelte / SvelteKit** (`svelte`) | Recommended | Run `list-sections` → `get-documentation` for Svelte 5 / SvelteKit 3 runes & routing, then `svelte-autofixer` on edited `.svelte` files. | Inspect installed `@sveltejs/kit` / `svelte` types & `pnpm --filter @edge-foundation/web check`. |
 | **shadcn / Registry UI** (`shadcn`) | Recommended (UI) | Run via `npx shadcn@latest mcp` (configured with `components.json` / `shadcn-svelte` registry) to browse and install accessible Tailwind/Svelte primitives; re-export canonical wrappers from `apps/web/src/lib/ui/index.ts`. | Reuse or extend canonical Svelte 5 primitives in `apps/web/src/lib/ui/` directly. |
+| **`ui-ux-pro-max` Skill** (`nextlevelbuilder/ui-ux-pro-max-skill`) | Recommended (UI) | Design-system intelligence (styles, palettes, typography, anti-patterns, WCAG contrast & responsive checklists). Apply generated tokens to `apps/web/src/app.css` and `apps/web/src/lib/ui/`. | Follow existing tokens in `apps/web/src/app.css` + standard WCAG 4.5:1 contrast & focus-visible rules. |
 | **Chrome DevTools** (`chrome-devtools`) | Recommended (UI) | Visual/DOM checks, console/network inspection, a11y & LCP audits against running `apps/web`. | Verify build + Vitest component tests and request manual browser QA. |
 | **Rust `docs.rs`** (`docsrs`) | Recommended | Verify exact crate APIs, signatures, and trait bounds matching `services/Cargo.lock`. | Inspect crate source in Cargo cache & validate with `cargo clippy -- -D warnings`. |
 | **PostgreSQL / Supabase** (`postgres` / `supabase`) | Optional | Inspect schemas, RLS policies (`FORCE ROW LEVEL SECURITY`), migrations, and query plans. | Use `psql` against local Docker Postgres (`infra/docker/docker-compose.dev.yml`). |
@@ -125,6 +127,33 @@ Setup rules when a server is **Missing**:
 2. Prefer **official plugin/marketplace entries** or **verified official server docs/endpoints** — never guess unverified third-party packages.
 3. Ask before modifying user-level config files or triggering OAuth/login flows.
 4. Use OAuth or environment-variable references (`${ENV_VAR}`), **never** hardcoded tokens or API keys in committed files.
+
+### UI/UX Pro Max Skill Setup (Check Before Install)
+Check if `ui-ux-pro-max` already exists (`.agents/skills/ui-ux-pro-max`, `.claude/skills/ui-ux-pro-max`, `~/.agents/skills/ui-ux-pro-max`, or `command -v uipro`) before installing:
+
+```bash
+# Requires Python 3.x (check with: python3 --version)
+npm install -g ui-ux-pro-max-cli
+
+# Inside your project directory — pick your AI client:
+uipro init --ai antigravity  # Antigravity
+uipro init --ai claude       # Claude Code
+uipro init --ai cursor       # Cursor
+uipro init --ai copilot      # GitHub Copilot
+uipro init --ai codex        # Codex CLI
+uipro init --ai gemini       # Gemini CLI
+uipro init --ai all          # All supported assistants
+```
+
+Alternative for **Claude Code Marketplace**:
+```text
+/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+/plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+```
+
+Source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+
+Integration rule: map generated color/type/spacing tokens into `apps/web/src/app.css`, implement reusable components in `apps/web/src/lib/ui/`, validate Svelte syntax with `svelte` MCP (`svelte-autofixer`), and run final visual/a11y QA with `chrome-devtools` MCP. Always keep the canonical `#lib/ui/index.js` guardrail passing (`pnpm test:arch`).
 
 ---
 
