@@ -145,6 +145,7 @@ edge-foundation/
 ├── scripts/
 │   ├── arch-guardrails.test.ts   # Blocks CF lock-in, cross-module imports, direct AI calls, wrangler anti-patterns
 │   ├── sec-guardrails.test.ts    # Blocks secrets, Math.random, passThroughOnException, unsafe Rust, weak Docker/Compose
+│   ├── security/                 # 6-pillar Security Scan Toolkit (SARIF/JSON/MD, pre-commit hook, SBOM, images, live probe)
 │   ├── scaffold-slice.mjs        # Generate a new isolated vertical slice (Rust + SQL + Svelte + checklist)
 │   └── init-dev-env.mjs          # Generate cryptographically random .env & .dev.vars
 └── docs/
@@ -189,6 +190,21 @@ pnpm docker:dev:up
 # Full hardened self-hosted Exit stack (Traefik + Node Gateway + Web + Rust API + DBs)
 pnpm docker:exit:up
 ```
+
+## Security Scan Toolkit (6 Pillars + SARIF)
+
+Ship with automated shift-left security scanning mapped to **OWASP Top 10:2021**, **API Top 10:2023**, **ASVS 4.0.3**, **LLM Top 10:2025**, **CWE**, **CIS Docker**, and **SARIF 2.1.0**. Runs with zero external npm dependencies and auto-augments with `gitleaks`, `semgrep`, `cargo-audit`, `cargo-deny`, and `trivy` when installed.
+
+```bash
+pnpm run sec:install-hook                                     # Install pre-commit hook (blocks secrets, XSS, SQLi, unsafe Rust)
+pnpm run sec:report                                           # Generate .sec-reports/security-report.{json,md,sarif}
+pnpm run sec:all -- --fail-on high                            # Enforce threshold gate locally
+pnpm run sec:sbom                                             # Generate CycloneDX 1.5 SBOM (Trivy or lockfile fallback)
+pnpm run sec:images                                           # Scan Dockerfiles & Compose IaC
+pnpm run sec:probe -- --require-live                          # Live defensive probe against running Gateway + Rust API
+```
+
+CI runs `.github/workflows/security.yml` on PRs, pushes to `main`, and weekly cron, uploading `security-report.sarif` to GitHub Code Scanning. See [Security Baseline & Toolkit](docs/SECURITY_BASELINE.md).
 
 ## Built-in Module Taskboard (CodeGraph-Native, Zero Docker)
 

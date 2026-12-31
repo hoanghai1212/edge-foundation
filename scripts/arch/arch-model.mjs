@@ -13,7 +13,8 @@ const IGNORE_DIRS = new Set([
 	'.svelte-kit',
 	'.wrangler',
 	'.cloudflare',
-	'.codegraph'
+	'.codegraph',
+	'.sec-reports'
 ]);
 
 const SOURCE_EXTS = new Set(['.ts', '.js', '.mjs', '.svelte', '.rs']);

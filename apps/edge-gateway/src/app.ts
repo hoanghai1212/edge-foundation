@@ -91,6 +91,9 @@ export function createEdgeGatewayApp(options: EdgeGatewayOptions): Hono<{ Variab
     for (const [key, value] of Object.entries(secHeaders)) {
       c.res.headers.set(key, value);
     }
+    if (c.req.path.startsWith("/api/") && !c.res.headers.has("Cache-Control")) {
+      c.res.headers.set("Cache-Control", "no-store");
+    }
     c.res.headers.set(GW_HEADERS.requestId, requestId);
     c.res.headers.set(GW_HEADERS.traceParent, traceParent);
     if (allowOrigin) {

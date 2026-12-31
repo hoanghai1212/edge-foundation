@@ -14,7 +14,8 @@ const IGNORE_DIRS = new Set([
 	'.svelte-kit',
 	'.wrangler',
 	'.cloudflare',
-	'.codegraph'
+	'.codegraph',
+	'.sec-reports'
 ]);
 
 function walkFiles(dir: string): string[] {

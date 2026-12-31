@@ -77,17 +77,17 @@
       "slug": "infra",
       "label": "Infrastructure",
       "layer": "infra",
-      "total": 2,
+      "total": 3,
       "open": 1,
-      "done": 1,
+      "done": 2,
       "inProgress": 0,
-      "percentDone": 50,
+      "percentDone": 67,
       "counts": {
         "backlog": 0,
         "todo": 1,
         "in_progress": 0,
         "in_review": 0,
-        "done": 1,
+        "done": 2,
         "canceled": 0
       }
     }
@@ -155,6 +155,36 @@
       ],
       "body": "## Goal\nProvide a zero-dependency interactive Architecture Health dashboard (`pnpm arch:map` / `pnpm arch:open`) exporting `.codegraph/arch-map.html` with live TS/Svelte/Rust dependency edges, cycle/SCC detection, 7 guardrail scores, and module task overlays.",
       "path": "tasks/infra/INFRA-002.md"
+    },
+    {
+      "id": "INFRA-003",
+      "title": "6-Pillar Security Scan Toolkit, SBOM, Pre-commit Hook & GitHub Security Gate",
+      "module": "infra",
+      "status": "done",
+      "priority": "high",
+      "type": "feature",
+      "pr": "",
+      "updatedAt": "2026-12-31",
+      "files": [
+        "scripts/security/sec-cli.mjs",
+        "scripts/security/lib/controls-catalog.mjs",
+        "scripts/security/pre-commit-sec.mjs",
+        "scripts/security/sec-sbom.mjs",
+        "scripts/security/sec-images.mjs",
+        ".github/workflows/security.yml",
+        "docs/SECURITY_BASELINE.md"
+      ],
+      "symbols": [
+        "runStaticScanner",
+        "runInfraScanner",
+        "runDepsScanner",
+        "runOwaspDeepScanner",
+        "runVerifySuiteScanner",
+        "runLiveProbeScanner",
+        "renderSarifReport"
+      ],
+      "body": "## Goal\nPackage a zero-dependency (plus optional OSS scanner augmentation) 6-pillar security scan toolkit covering Secret/SAST, Infra/Docker/DB, Supply Chain/CVE/SBOM, Deep OWASP (Top 10/API/ASVS/LLM), Verify Harness, and Live Defensive Probe with SARIF 2.1.0 output and `.github/workflows/security.yml`.",
+      "path": "tasks/infra/INFRA-003.md"
     },
     {
       "id": "ITEMS-001",
@@ -230,6 +260,9 @@
     }
   ],
   "tasksByFile": {
+    ".github/workflows/security.yml": [
+      "INFRA-003"
+    ],
     "apps/edge-gateway/src/app.ts": [
       "GW-001"
     ],
@@ -276,6 +309,9 @@
     "docs/EXIT_CLOUDFLARE_RUNBOOK.md": [
       "INFRA-001"
     ],
+    "docs/SECURITY_BASELINE.md": [
+      "INFRA-003"
+    ],
     "infra/docker/docker-compose.exit.yml": [
       "INFRA-001"
     ],
@@ -293,6 +329,21 @@
     ],
     "scripts/arch/arch-model.mjs": [
       "INFRA-002"
+    ],
+    "scripts/security/lib/controls-catalog.mjs": [
+      "INFRA-003"
+    ],
+    "scripts/security/pre-commit-sec.mjs": [
+      "INFRA-003"
+    ],
+    "scripts/security/sec-cli.mjs": [
+      "INFRA-003"
+    ],
+    "scripts/security/sec-images.mjs": [
+      "INFRA-003"
+    ],
+    "scripts/security/sec-sbom.mjs": [
+      "INFRA-003"
     ],
     "services/api/src/modules/items/routes.rs": [
       "ITEMS-001"
@@ -338,6 +389,27 @@
     ],
     "renderArchitectureHtml": [
       "INFRA-002"
+    ],
+    "renderSarifReport": [
+      "INFRA-003"
+    ],
+    "runDepsScanner": [
+      "INFRA-003"
+    ],
+    "runInfraScanner": [
+      "INFRA-003"
+    ],
+    "runLiveProbeScanner": [
+      "INFRA-003"
+    ],
+    "runOwaspDeepScanner": [
+      "INFRA-003"
+    ],
+    "runStaticScanner": [
+      "INFRA-003"
+    ],
+    "runVerifySuiteScanner": [
+      "INFRA-003"
     ],
     "SettingsWorkspace": [
       "WEB-002"

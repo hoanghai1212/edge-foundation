@@ -1,0 +1,22 @@
+title = "edge-foundation gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore build outputs, vendored dependencies, generated reports, and documented placeholder examples"
+paths = [
+  '''(?:^|/)node_modules/''',
+  '''(?:^|/)services/target/''',
+  '''(?:^|/)target/''',
+  '''(?:^|/)\.sec-reports/''',
+  '''(?:^|/)\.codegraph/''',
+  '''(?:^|/)\.svelte-kit/''',
+  '''(?:^|/)\.wrangler/''',
+  '''(?:^|/)\.cloudflare/''',
+  '''(?:^|/)dist/''',
+  '''(?:^|/)build/''',
+  '''(?:^|/)\.env\.example$''',
+  '''(?:^|/)\.dev\.vars\.example$''',
+  '''(?:^|/)scripts/security/security-suite\.test\.ts$'''
+]

@@ -90,17 +90,17 @@ export const MODULE_SUMMARIES = [
     "slug": "infra",
     "label": "Infrastructure",
     "layer": "infra",
-    "total": 2,
+    "total": 3,
     "open": 1,
-    "done": 1,
+    "done": 2,
     "inProgress": 0,
-    "percentDone": 50,
+    "percentDone": 67,
     "counts": {
       "backlog": 0,
       "todo": 1,
       "in_progress": 0,
       "in_review": 0,
-      "done": 1,
+      "done": 2,
       "canceled": 0
     }
   }
@@ -120,7 +120,8 @@ export const MODULE_TASKS: Readonly<Record<string, readonly string[]>> = {
   ],
   "infra": [
     "INFRA-001",
-    "INFRA-002"
+    "INFRA-002",
+    "INFRA-003"
   ]
 };
 
@@ -177,6 +178,33 @@ export const TASK_BY_ID: Readonly<Record<string, IndexedTask>> = {
       "buildArchitectureModel",
       "detectCycles",
       "renderArchitectureHtml"
+    ]
+  },
+  "INFRA-003": {
+    "id": "INFRA-003",
+    "title": "6-Pillar Security Scan Toolkit, SBOM, Pre-commit Hook & GitHub Security Gate",
+    "module": "infra",
+    "status": "done",
+    "priority": "high",
+    "type": "feature",
+    "path": "tasks/infra/INFRA-003.md",
+    "files": [
+      "scripts/security/sec-cli.mjs",
+      "scripts/security/lib/controls-catalog.mjs",
+      "scripts/security/pre-commit-sec.mjs",
+      "scripts/security/sec-sbom.mjs",
+      "scripts/security/sec-images.mjs",
+      ".github/workflows/security.yml",
+      "docs/SECURITY_BASELINE.md"
+    ],
+    "symbols": [
+      "runStaticScanner",
+      "runInfraScanner",
+      "runDepsScanner",
+      "runOwaspDeepScanner",
+      "runVerifySuiteScanner",
+      "runLiveProbeScanner",
+      "renderSarifReport"
     ]
   },
   "ITEMS-001": {
@@ -245,6 +273,9 @@ export const TASK_BY_ID: Readonly<Record<string, IndexedTask>> = {
 };
 
 export const TASKS_BY_FILE: Readonly<Record<string, readonly string[]>> = {
+  ".github/workflows/security.yml": [
+    "INFRA-003"
+  ],
   "apps/edge-gateway/src/app.ts": [
     "GW-001"
   ],
@@ -291,6 +322,9 @@ export const TASKS_BY_FILE: Readonly<Record<string, readonly string[]>> = {
   "docs/EXIT_CLOUDFLARE_RUNBOOK.md": [
     "INFRA-001"
   ],
+  "docs/SECURITY_BASELINE.md": [
+    "INFRA-003"
+  ],
   "infra/docker/docker-compose.exit.yml": [
     "INFRA-001"
   ],
@@ -308,6 +342,21 @@ export const TASKS_BY_FILE: Readonly<Record<string, readonly string[]>> = {
   ],
   "scripts/arch/arch-model.mjs": [
     "INFRA-002"
+  ],
+  "scripts/security/lib/controls-catalog.mjs": [
+    "INFRA-003"
+  ],
+  "scripts/security/pre-commit-sec.mjs": [
+    "INFRA-003"
+  ],
+  "scripts/security/sec-cli.mjs": [
+    "INFRA-003"
+  ],
+  "scripts/security/sec-images.mjs": [
+    "INFRA-003"
+  ],
+  "scripts/security/sec-sbom.mjs": [
+    "INFRA-003"
   ],
   "services/api/src/modules/items/routes.rs": [
     "ITEMS-001"
@@ -354,6 +403,27 @@ export const TASKS_BY_SYMBOL: Readonly<Record<string, readonly string[]>> = {
   ],
   "renderArchitectureHtml": [
     "INFRA-002"
+  ],
+  "renderSarifReport": [
+    "INFRA-003"
+  ],
+  "runDepsScanner": [
+    "INFRA-003"
+  ],
+  "runInfraScanner": [
+    "INFRA-003"
+  ],
+  "runLiveProbeScanner": [
+    "INFRA-003"
+  ],
+  "runOwaspDeepScanner": [
+    "INFRA-003"
+  ],
+  "runStaticScanner": [
+    "INFRA-003"
+  ],
+  "runVerifySuiteScanner": [
+    "INFRA-003"
   ],
   "SettingsWorkspace": [
     "WEB-002"

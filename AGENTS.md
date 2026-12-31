@@ -63,4 +63,8 @@ Before finishing any change, run:
 pnpm test
 pnpm run build:web:cf && pnpm run build:web:node
 ```
-If modifying Auth, HMAC headers, proxy routing, or Compose files, also run the live E2E smoke test between `apps/edge-gateway` and `services/api`.
+For security-sensitive changes (Auth, HMAC headers, proxy routing, SQL migrations, Docker/Compose, or AI adapters), also run:
+```bash
+pnpm run sec:all -- --fail-on high --skip-verify
+pnpm run sec:probe -- --require-live --base-url http://127.0.0.1:8787 --api-url http://127.0.0.1:8080
+```

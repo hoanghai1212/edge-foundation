@@ -207,10 +207,11 @@ Integration rule: map generated color/type/spacing tokens into `apps/web/src/app
   ```bash
   pnpm test
   pnpm arch:map
+  pnpm run sec:all -- --fail-on high --skip-verify
   pnpm run build:web:cf
   pnpm run build:web:node
   ```
-- [ ] If touching Auth / HMAC / Proxy / Compose: ran the live E2E smoke test between TS Gateway and Rust Axum.
+- [ ] If touching Auth / HMAC / Proxy / Compose: ran the live defensive probe (`pnpm run sec:probe -- --require-live --base-url http://127.0.0.1:8787 --api-url http://127.0.0.1:8080`) between TS Gateway and Rust Axum.
 - [ ] If adding env vars or infra capabilities: updated `.env.example` and `docs/EXIT_CLOUDFLARE_RUNBOOK.md`.
 - [ ] Summarized changed files, commands run, and exact verification outcomes.
 
